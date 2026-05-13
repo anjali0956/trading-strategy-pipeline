@@ -1,0 +1,16 @@
+{
+  "starting_equity": 10000.0,
+  "ending_equity": 10000.001354,
+  "trade_count": 13,
+  "win_rate": 0.461538,
+  "total_pnl": 0.001354,
+  "total_return": 0.0,
+  "average_trade_return": 0.0,
+  "sharpe_like": 0.101372,
+  "sortino_like": 0.405217,
+  "max_drawdown": 0.011498,
+  "profit_factor": 1.062787,
+  "expectancy_per_trade": 0.000104,
+  "gross_profit": 0.022919,
+  "gross_loss": 0.021565
+}

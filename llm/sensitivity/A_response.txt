@@ -1,0 +1,1 @@
+Strategy A sensitivity interpretation: varying breakout_threshold_pips changes outcomes from -1e-06 to 1e-06, which suggests the parameter surface is moderately stable. The best deterministic result occurs at 6.25, but that should not be treated as an optimized live setting without out-of-sample confirmation.

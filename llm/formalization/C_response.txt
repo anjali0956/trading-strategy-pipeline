@@ -1,0 +1,56 @@
+{
+  "strategy_id": "C",
+  "instrument": "VOLATILITY_75_SYNTHETIC",
+  "timeframe": "1m tick-equivalent bars",
+  "data_source": "synthetic_simulation",
+  "entry_conditions": [
+    {
+      "condition_id": "binary_up_bet",
+      "expression": "Enter a long-direction binary bet on the next 1-minute move with the current martingale stake.",
+      "indicators_required": []
+    }
+  ],
+  "exit_conditions": [
+    {
+      "condition_id": "win_reset",
+      "expression": "After a winning trade, reset the stake to $1 and continue if session controls still allow."
+    },
+    {
+      "condition_id": "loss_double",
+      "expression": "After a losing trade, double the stake for the next bet if risk controls have not stopped the session."
+    },
+    {
+      "condition_id": "session_stop",
+      "expression": "Stop the session when drawdown exceeds $200 or after 50 trades, whichever happens first."
+    }
+  ],
+  "position_sizing_rule": "Start at $1 and double after each loss; reset to $1 after each win.",
+  "stop_loss_rule": null,
+  "take_profit_rule": null,
+  "session_filters": [
+    "One bet per tick-equivalent 1-minute step",
+    "Long direction only"
+  ],
+  "risk_controls": [
+    "Stop after 50 trades",
+    "Stop if drawdown is greater than $200",
+    "Reset stake after every win"
+  ],
+  "explicit_ambiguities": [
+    {
+      "ambiguity": "The description mixes tick-style contract language with a 1-minute timeframe and does not define the exact event that settles a bet.",
+      "assumption_used_for_backtest": "Treat each 1-minute close-to-close movement as one tick-equivalent binary outcome.",
+      "impact_if_different": "Using true ticks instead of 1-minute steps changes both win rate distribution and the pace of drawdown."
+    },
+    {
+      "ambiguity": "The payout model is not stated, including whether a correct UP prediction returns stake plus profit, has house edge, or has contract-specific fees.",
+      "assumption_used_for_backtest": "Use an even-money payoff of plus stake on wins and minus stake on losses with zero fees.",
+      "impact_if_different": "Any negative edge or fees make martingale losses compound faster and can overwhelm occasional resets."
+    },
+    {
+      "ambiguity": "The session rule says stop if drawdown is greater than $200 but does not define starting equity or whether the threshold is checked before or after settling a trade.",
+      "assumption_used_for_backtest": "Use a starting equity of $1,000 and stop immediately after a trade causes equity drawdown to exceed $200.",
+      "impact_if_different": "A different bankroll or monitoring rule changes ruin probability and whether the 50-trade cap is reached."
+    }
+  ]
+}

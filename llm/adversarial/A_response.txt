@@ -1,0 +1,76 @@
+[
+  {
+    "scenario_id": "A_1",
+    "scenario_description": "Slow London drift followed by repeated false breakout whipsaws around the opening range.",
+    "generated_path_assumptions": {
+      "pattern_type": "whipsaw_range",
+      "bars": 192,
+      "timeframe_minutes": 15,
+      "initial_price": 1.08,
+      "seed": 501,
+      "segments": [
+        {
+          "length": 32,
+          "drift_per_bar": 2e-05,
+          "noise_scale": 8e-05
+        },
+        {
+          "length": 96,
+          "drift_per_bar": 0.0,
+          "noise_scale": 0.0009
+        },
+        {
+          "length": 64,
+          "drift_per_bar": -3e-05,
+          "noise_scale": 0.0002
+        }
+      ]
+    }
+  },
+  {
+    "scenario_id": "A_2",
+    "scenario_description": "Compressed early range followed by one-sided trend acceleration that punishes the opposite breakout.",
+    "generated_path_assumptions": {
+      "pattern_type": "trend_break",
+      "bars": 192,
+      "timeframe_minutes": 15,
+      "initial_price": 1.08,
+      "seed": 502,
+      "segments": [
+        {
+          "length": 24,
+          "drift_per_bar": 0.0,
+          "noise_scale": 5e-05
+        },
+        {
+          "length": 48,
+          "drift_per_bar": -0.00035,
+          "noise_scale": 0.00012
+        },
+        {
+          "length": 120,
+          "drift_per_bar": -0.00012,
+          "noise_scale": 0.00018
+        }
+      ]
+    }
+  },
+  {
+    "scenario_id": "A_3",
+    "scenario_description": "Low-volatility stagnation that rarely follows through enough to reach target before end-of-day.",
+    "generated_path_assumptions": {
+      "pattern_type": "dead_session",
+      "bars": 192,
+      "timeframe_minutes": 15,
+      "initial_price": 1.08,
+      "seed": 503,
+      "segments": [
+        {
+          "length": 192,
+          "drift_per_bar": 0.0,
+          "noise_scale": 4e-05
+        }
+      ]
+    }
+  }
+]

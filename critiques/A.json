@@ -1,0 +1,285 @@
+{
+  "strategy_id": "A",
+  "provider": "mock",
+  "model": "deterministic-mock",
+  "ledger_summary_statistics": {
+    "trade_count": 13,
+    "total_pnl": 0.001354,
+    "average_pnl": 0.000104,
+    "median_pnl": -0.001863,
+    "pnl_std_dev": 0.003559,
+    "average_return_pct": 8.5e-05,
+    "average_duration_minutes": 273.461538,
+    "average_win_pnl": 0.00382,
+    "average_loss_pnl": -0.003081,
+    "best_trade_pnl": 0.005435,
+    "worst_trade_pnl": -0.004251,
+    "exit_reason_counts": {
+      "end_of_day": 2,
+      "stop_loss": 6,
+      "take_profit": 5
+    }
+  },
+  "equity_curve_sample_50": [
+    {
+      "sample_index": 0,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 1,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 2,
+      "curve_index": 1,
+      "equity": 9999.998137
+    },
+    {
+      "sample_index": 3,
+      "curve_index": 1,
+      "equity": 9999.998137
+    },
+    {
+      "sample_index": 4,
+      "curve_index": 1,
+      "equity": 9999.998137
+    },
+    {
+      "sample_index": 5,
+      "curve_index": 1,
+      "equity": 9999.998137
+    },
+    {
+      "sample_index": 6,
+      "curve_index": 2,
+      "equity": 9999.995654
+    },
+    {
+      "sample_index": 7,
+      "curve_index": 2,
+      "equity": 9999.995654
+    },
+    {
+      "sample_index": 8,
+      "curve_index": 2,
+      "equity": 9999.995654
+    },
+    {
+      "sample_index": 9,
+      "curve_index": 2,
+      "equity": 9999.995654
+    },
+    {
+      "sample_index": 10,
+      "curve_index": 3,
+      "equity": 9999.993439
+    },
+    {
+      "sample_index": 11,
+      "curve_index": 3,
+      "equity": 9999.993439
+    },
+    {
+      "sample_index": 12,
+      "curve_index": 3,
+      "equity": 9999.993439
+    },
+    {
+      "sample_index": 13,
+      "curve_index": 3,
+      "equity": 9999.993439
+    },
+    {
+      "sample_index": 14,
+      "curve_index": 4,
+      "equity": 9999.99643
+    },
+    {
+      "sample_index": 15,
+      "curve_index": 4,
+      "equity": 9999.99643
+    },
+    {
+      "sample_index": 16,
+      "curve_index": 4,
+      "equity": 9999.99643
+    },
+    {
+      "sample_index": 17,
+      "curve_index": 5,
+      "equity": 9999.992431
+    },
+    {
+      "sample_index": 18,
+      "curve_index": 5,
+      "equity": 9999.992431
+    },
+    {
+      "sample_index": 19,
+      "curve_index": 5,
+      "equity": 9999.992431
+    },
+    {
+      "sample_index": 20,
+      "curve_index": 5,
+      "equity": 9999.992431
+    },
+    {
+      "sample_index": 21,
+      "curve_index": 6,
+      "equity": 9999.995233
+    },
+    {
+      "sample_index": 22,
+      "curve_index": 6,
+      "equity": 9999.995233
+    },
+    {
+      "sample_index": 23,
+      "curve_index": 6,
+      "equity": 9999.995233
+    },
+    {
+      "sample_index": 24,
+      "curve_index": 6,
+      "equity": 9999.995233
+    },
+    {
+      "sample_index": 25,
+      "curve_index": 7,
+      "equity": 9999.999507
+    },
+    {
+      "sample_index": 26,
+      "curve_index": 7,
+      "equity": 9999.999507
+    },
+    {
+      "sample_index": 27,
+      "curve_index": 7,
+      "equity": 9999.999507
+    },
+    {
+      "sample_index": 28,
+      "curve_index": 7,
+      "equity": 9999.999507
+    },
+    {
+      "sample_index": 29,
+      "curve_index": 8,
+      "equity": 9999.995256
+    },
+    {
+      "sample_index": 30,
+      "curve_index": 8,
+      "equity": 9999.995256
+    },
+    {
+      "sample_index": 31,
+      "curve_index": 8,
+      "equity": 9999.995256
+    },
+    {
+      "sample_index": 32,
+      "curve_index": 8,
+      "equity": 9999.995256
+    },
+    {
+      "sample_index": 33,
+      "curve_index": 9,
+      "equity": 9999.991583
+    },
+    {
+      "sample_index": 34,
+      "curve_index": 9,
+      "equity": 9999.991583
+    },
+    {
+      "sample_index": 35,
+      "curve_index": 9,
+      "equity": 9999.991583
+    },
+    {
+      "sample_index": 36,
+      "curve_index": 10,
+      "equity": 9999.988502
+    },
+    {
+      "sample_index": 37,
+      "curve_index": 10,
+      "equity": 9999.988502
+    },
+    {
+      "sample_index": 38,
+      "curve_index": 10,
+      "equity": 9999.988502
+    },
+    {
+      "sample_index": 39,
+      "curve_index": 10,
+      "equity": 9999.988502
+    },
+    {
+      "sample_index": 40,
+      "curve_index": 11,
+      "equity": 9999.99296
+    },
+    {
+      "sample_index": 41,
+      "curve_index": 11,
+      "equity": 9999.99296
+    },
+    {
+      "sample_index": 42,
+      "curve_index": 11,
+      "equity": 9999.99296
+    },
+    {
+      "sample_index": 43,
+      "curve_index": 11,
+      "equity": 9999.99296
+    },
+    {
+      "sample_index": 44,
+      "curve_index": 12,
+      "equity": 9999.998395
+    },
+    {
+      "sample_index": 45,
+      "curve_index": 12,
+      "equity": 9999.998395
+    },
+    {
+      "sample_index": 46,
+      "curve_index": 12,
+      "equity": 9999.998395
+    },
+    {
+      "sample_index": 47,
+      "curve_index": 12,
+      "equity": 9999.998395
+    },
+    {
+      "sample_index": 48,
+      "curve_index": 13,
+      "equity": 10000.001354
+    },
+    {
+      "sample_index": 49,
+      "curve_index": 13,
+      "equity": 10000.001354
+    }
+  ],
+  "documented_assumptions": [
+    "Session filter: use fixed London timezone offset and skip Wednesdays.",
+    "Breakout entry is evaluated after the 08:00-09:00 London range completes.",
+    "Breakout threshold override for this run: 5.0 pips.",
+    "If both long and short breakout thresholds are touched within the same bar, choose the adverse direction ordering conservatively by evaluating long threshold first for high-touch and short threshold second for low-touch based on bar extremes only.",
+    "If both stop-loss and take-profit are touched in the same bar, assume the stop-loss is hit first unless the strategy explicitly defines otherwise.",
+    "End-of-day exit: force flat on the last bar before the fixed 21:00 London cutoff.",
+    "Position sizing: one unit per trade."
+  ],
+  "critique": "Strategy A critique\n- Overfitting risk: the evidence base is limited to 13 trades, so any apparent edge may be unstable if market structure shifts or if the sample is not representative.\n- Market regime dependence: the result likely depends on the specific volatility and intraday behavior captured in the test window, and the ledger summary shows exit behavior concentrated in {\"end_of_day\": 2, \"stop_loss\": 6, \"take_profit\": 5}.\n- Sensitivity to assumptions: the backtest relies on documented assumptions such as Session filter: use fixed London timezone offset and skip Wednesdays., and different choices could materially alter entries, exits, and exposure.\n- Execution realism: the deterministic engine ignores transaction costs, slippage, latency, spread expansion, and order rejection risk, so realized performance would likely be worse live.\n- Likely failure modes: adverse trend persistence, gaps through intended exits, and changes in session behavior could increase drawdown beyond the historical maximum of 0.011498.\n- Robustness judgment: this result should be treated as fragile until it survives out-of-sample testing, cost modeling, and parameter sensitivity checks."
+}

@@ -1,0 +1,18 @@
+{
+  "A": {
+    "trade_count": 13,
+    "engine": "deterministic_rule_engine"
+  },
+  "B": {
+    "trade_count": 0,
+    "engine": "deterministic_rule_engine"
+  },
+  "C": {
+    "trade_count": 50,
+    "engine": "deterministic_rule_engine",
+    "starting_equity": 1000.0,
+    "ending_equity": 1024.0,
+    "max_drawdown_stop": 200.0,
+    "max_trade_count_stop": 50
+  }
+}

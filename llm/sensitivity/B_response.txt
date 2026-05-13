@@ -1,0 +1,1 @@
+Strategy B sensitivity interpretation: only 1 of 5 swept values generated trades, which suggests sharp tuning risk and a fragile parameter surface. The lone active region centers on 37.5, so the result looks highly dependent on threshold placement rather than broadly robust.

@@ -1,0 +1,570 @@
+{
+  "A": {
+    "strategy_id": "A",
+    "provider": "mock",
+    "model": "deterministic-mock",
+    "scenarios": [
+      {
+        "scenario_id": "A_1",
+        "scenario_description": "Slow London drift followed by repeated false breakout whipsaws around the opening range.",
+        "generated_path_assumptions": {
+          "pattern_type": "whipsaw_range",
+          "bars": 192,
+          "timeframe_minutes": 15,
+          "initial_price": 1.08,
+          "seed": 501,
+          "segments": [
+            {
+              "length": 32,
+              "drift_per_bar": 2e-05,
+              "noise_scale": 8e-05
+            },
+            {
+              "length": 96,
+              "drift_per_bar": 0.0,
+              "noise_scale": 0.0009
+            },
+            {
+              "length": 64,
+              "drift_per_bar": -3e-05,
+              "noise_scale": 0.0002
+            }
+          ]
+        },
+        "backtest_result": {
+          "summary": {
+            "trade_count": 2,
+            "engine": "deterministic_rule_engine"
+          },
+          "metrics": {
+            "starting_equity": 10000.0,
+            "ending_equity": 10000.009615,
+            "total_pnl": 0.009615,
+            "total_return": 1e-06,
+            "win_rate": 1.0,
+            "profit_factor": "inf",
+            "max_drawdown": 0.0,
+            "annualised_sharpe_ratio": 161.651536,
+            "sortino_ratio": 0.0,
+            "average_trade_duration_minutes": 337.5,
+            "exposure_percentage": 0.235602,
+            "number_of_trades": 2,
+            "largest_losing_streak": 0,
+            "gross_profit": 0.009615,
+            "gross_loss": 0.0,
+            "average_trade_return": 0.004432,
+            "annualization_basis_bars_per_year_sqrt": 187.189743,
+            "reconciliation": {
+              "passed": true,
+              "checks": {
+                "trade_count_matches": true,
+                "total_pnl_matches": true,
+                "win_rate_matches": true
+              },
+              "ledger_trade_count": 2,
+              "ledger_total_pnl": 0.009615,
+              "ledger_win_rate": 1.0
+            }
+          }
+        },
+        "failure_mode_observed": "Fragility observed: results deteriorated materially under the synthetic stress path."
+      },
+      {
+        "scenario_id": "A_2",
+        "scenario_description": "Compressed early range followed by one-sided trend acceleration that punishes the opposite breakout.",
+        "generated_path_assumptions": {
+          "pattern_type": "trend_break",
+          "bars": 192,
+          "timeframe_minutes": 15,
+          "initial_price": 1.08,
+          "seed": 502,
+          "segments": [
+            {
+              "length": 24,
+              "drift_per_bar": 0.0,
+              "noise_scale": 5e-05
+            },
+            {
+              "length": 48,
+              "drift_per_bar": -0.00035,
+              "noise_scale": 0.00012
+            },
+            {
+              "length": 120,
+              "drift_per_bar": -0.00012,
+              "noise_scale": 0.00018
+            }
+          ]
+        },
+        "backtest_result": {
+          "summary": {
+            "trade_count": 2,
+            "engine": "deterministic_rule_engine"
+          },
+          "metrics": {
+            "starting_equity": 10000.0,
+            "ending_equity": 10000.005442,
+            "total_pnl": 0.005442,
+            "total_return": 1e-06,
+            "win_rate": 1.0,
+            "profit_factor": "inf",
+            "max_drawdown": 0.0,
+            "annualised_sharpe_ratio": 1846.574254,
+            "sortino_ratio": 0.0,
+            "average_trade_duration_minutes": 225.0,
+            "exposure_percentage": 0.157068,
+            "number_of_trades": 2,
+            "largest_losing_streak": 0,
+            "gross_profit": 0.005442,
+            "gross_loss": 0.0,
+            "average_trade_return": 0.002553,
+            "annualization_basis_bars_per_year_sqrt": 187.189743,
+            "reconciliation": {
+              "passed": true,
+              "checks": {
+                "trade_count_matches": true,
+                "total_pnl_matches": true,
+                "win_rate_matches": true
+              },
+              "ledger_trade_count": 2,
+              "ledger_total_pnl": 0.005442,
+              "ledger_win_rate": 1.0
+            }
+          }
+        },
+        "failure_mode_observed": "Fragility observed: results deteriorated materially under the synthetic stress path."
+      },
+      {
+        "scenario_id": "A_3",
+        "scenario_description": "Low-volatility stagnation that rarely follows through enough to reach target before end-of-day.",
+        "generated_path_assumptions": {
+          "pattern_type": "dead_session",
+          "bars": 192,
+          "timeframe_minutes": 15,
+          "initial_price": 1.08,
+          "seed": 503,
+          "segments": [
+            {
+              "length": 192,
+              "drift_per_bar": 0.0,
+              "noise_scale": 4e-05
+            }
+          ]
+        },
+        "backtest_result": {
+          "summary": {
+            "trade_count": 0,
+            "engine": "deterministic_rule_engine"
+          },
+          "metrics": {
+            "starting_equity": 10000.0,
+            "ending_equity": 10000.0,
+            "total_pnl": 0,
+            "total_return": 0.0,
+            "win_rate": 0.0,
+            "profit_factor": 0.0,
+            "max_drawdown": 0.0,
+            "annualised_sharpe_ratio": 0.0,
+            "sortino_ratio": 0.0,
+            "average_trade_duration_minutes": 0.0,
+            "exposure_percentage": 0.0,
+            "number_of_trades": 0,
+            "largest_losing_streak": 0,
+            "gross_profit": 0.0,
+            "gross_loss": 0.0,
+            "average_trade_return": 0.0,
+            "annualization_basis_bars_per_year_sqrt": 187.189743,
+            "reconciliation": {
+              "passed": true,
+              "checks": {
+                "trade_count_matches": true,
+                "total_pnl_matches": true,
+                "win_rate_matches": true
+              },
+              "ledger_trade_count": 0,
+              "ledger_total_pnl": 0,
+              "ledger_win_rate": 0.0
+            }
+          }
+        },
+        "failure_mode_observed": "No-trade failure: the strategy never engaged under the adversarial path."
+      }
+    ]
+  },
+  "B": {
+    "strategy_id": "B",
+    "provider": "mock",
+    "model": "deterministic-mock",
+    "scenarios": [
+      {
+        "scenario_id": "B_1",
+        "scenario_description": "Persistent downtrend where oversold conditions deepen instead of mean reverting.",
+        "generated_path_assumptions": {
+          "pattern_type": "persistent_selloff",
+          "bars": 192,
+          "timeframe_minutes": 15,
+          "initial_price": 400.0,
+          "seed": 601,
+          "segments": [
+            {
+              "length": 144,
+              "drift_per_bar": -1.4,
+              "noise_scale": 0.4
+            },
+            {
+              "length": 48,
+              "drift_per_bar": -0.3,
+              "noise_scale": 0.5
+            }
+          ]
+        },
+        "backtest_result": {
+          "summary": {
+            "trade_count": 2,
+            "engine": "deterministic_rule_engine"
+          },
+          "metrics": {
+            "starting_equity": 10000.0,
+            "ending_equity": 9981.787118,
+            "total_pnl": -18.212882,
+            "total_return": -0.001821,
+            "win_rate": 0.0,
+            "profit_factor": 0.0,
+            "max_drawdown": 18.212882,
+            "annualised_sharpe_ratio": -274.018563,
+            "sortino_ratio": -274.018563,
+            "average_trade_duration_minutes": 150.0,
+            "exposure_percentage": 0.104712,
+            "number_of_trades": 2,
+            "largest_losing_streak": 2,
+            "gross_profit": 0.0,
+            "gross_loss": 18.212882,
+            "average_trade_return": -0.034266,
+            "annualization_basis_bars_per_year_sqrt": 187.189743,
+            "reconciliation": {
+              "passed": true,
+              "checks": {
+                "trade_count_matches": true,
+                "total_pnl_matches": true,
+                "win_rate_matches": true
+              },
+              "ledger_trade_count": 2,
+              "ledger_total_pnl": -18.212882,
+              "ledger_win_rate": 0.0
+            }
+          }
+        },
+        "failure_mode_observed": "Signal-quality failure: entries became poorly timed under the adversarial regime."
+      },
+      {
+        "scenario_id": "B_2",
+        "scenario_description": "High-volatility chop that repeatedly crosses RSI thresholds but fails to sustain exits cleanly.",
+        "generated_path_assumptions": {
+          "pattern_type": "volatile_chop",
+          "bars": 192,
+          "timeframe_minutes": 15,
+          "initial_price": 400.0,
+          "seed": 602,
+          "segments": [
+            {
+              "length": 192,
+              "drift_per_bar": 0.0,
+              "noise_scale": 2.1
+            }
+          ]
+        },
+        "backtest_result": {
+          "summary": {
+            "trade_count": 0,
+            "engine": "deterministic_rule_engine"
+          },
+          "metrics": {
+            "starting_equity": 10000.0,
+            "ending_equity": 10000.0,
+            "total_pnl": 0,
+            "total_return": 0.0,
+            "win_rate": 0.0,
+            "profit_factor": 0.0,
+            "max_drawdown": 0.0,
+            "annualised_sharpe_ratio": 0.0,
+            "sortino_ratio": 0.0,
+            "average_trade_duration_minutes": 0.0,
+            "exposure_percentage": 0.0,
+            "number_of_trades": 0,
+            "largest_losing_streak": 0,
+            "gross_profit": 0.0,
+            "gross_loss": 0.0,
+            "average_trade_return": 0.0,
+            "annualization_basis_bars_per_year_sqrt": 187.189743,
+            "reconciliation": {
+              "passed": true,
+              "checks": {
+                "trade_count_matches": true,
+                "total_pnl_matches": true,
+                "win_rate_matches": true
+              },
+              "ledger_trade_count": 0,
+              "ledger_total_pnl": 0,
+              "ledger_win_rate": 0.0
+            }
+          }
+        },
+        "failure_mode_observed": "No-trade failure: the strategy never engaged under the adversarial path."
+      },
+      {
+        "scenario_id": "B_3",
+        "scenario_description": "Strong uptrend with shallow pullbacks that leaves the entry threshold idle for most of the sample.",
+        "generated_path_assumptions": {
+          "pattern_type": "missed_reversion",
+          "bars": 192,
+          "timeframe_minutes": 15,
+          "initial_price": 400.0,
+          "seed": 603,
+          "segments": [
+            {
+              "length": 192,
+              "drift_per_bar": 0.9,
+              "noise_scale": 0.3
+            }
+          ]
+        },
+        "backtest_result": {
+          "summary": {
+            "trade_count": 0,
+            "engine": "deterministic_rule_engine"
+          },
+          "metrics": {
+            "starting_equity": 10000.0,
+            "ending_equity": 10000.0,
+            "total_pnl": 0,
+            "total_return": 0.0,
+            "win_rate": 0.0,
+            "profit_factor": 0.0,
+            "max_drawdown": 0.0,
+            "annualised_sharpe_ratio": 0.0,
+            "sortino_ratio": 0.0,
+            "average_trade_duration_minutes": 0.0,
+            "exposure_percentage": 0.0,
+            "number_of_trades": 0,
+            "largest_losing_streak": 0,
+            "gross_profit": 0.0,
+            "gross_loss": 0.0,
+            "average_trade_return": 0.0,
+            "annualization_basis_bars_per_year_sqrt": 187.189743,
+            "reconciliation": {
+              "passed": true,
+              "checks": {
+                "trade_count_matches": true,
+                "total_pnl_matches": true,
+                "win_rate_matches": true
+              },
+              "ledger_trade_count": 0,
+              "ledger_total_pnl": 0,
+              "ledger_win_rate": 0.0
+            }
+          }
+        },
+        "failure_mode_observed": "No-trade failure: the strategy never engaged under the adversarial path."
+      }
+    ]
+  },
+  "C": {
+    "strategy_id": "C",
+    "provider": "mock",
+    "model": "deterministic-mock",
+    "scenarios": [
+      {
+        "scenario_id": "C_1",
+        "scenario_description": "Long clustered losing streak designed to trigger martingale drawdown acceleration quickly.",
+        "generated_path_assumptions": {
+          "pattern_type": "loss_streak",
+          "bars": 120,
+          "timeframe_minutes": 1,
+          "initial_price": 100.0,
+          "seed": 701,
+          "segments": [
+            {
+              "length": 40,
+              "drift_per_bar": -0.4,
+              "noise_scale": 0.05
+            },
+            {
+              "length": 80,
+              "drift_per_bar": 0.05,
+              "noise_scale": 0.08
+            }
+          ]
+        },
+        "backtest_result": {
+          "summary": {
+            "trade_count": 8,
+            "engine": "deterministic_rule_engine",
+            "starting_equity": 1000.0,
+            "ending_equity": 745.0,
+            "max_drawdown_stop": 200.0,
+            "max_trade_count_stop": 50
+          },
+          "metrics": {
+            "starting_equity": 1000.0,
+            "ending_equity": 745.0,
+            "total_pnl": -255.0,
+            "total_return": -0.255,
+            "win_rate": 0.0,
+            "profit_factor": 0.0,
+            "max_drawdown": 255.0,
+            "annualised_sharpe_ratio": -78483.949868,
+            "sortino_ratio": -78483.949868,
+            "average_trade_duration_minutes": 1.0,
+            "exposure_percentage": 0.067227,
+            "number_of_trades": 8,
+            "largest_losing_streak": 8,
+            "gross_profit": 0.0,
+            "gross_loss": 255.0,
+            "average_trade_return": -0.010179,
+            "annualization_basis_bars_per_year_sqrt": 724.982758,
+            "reconciliation": {
+              "passed": true,
+              "checks": {
+                "trade_count_matches": true,
+                "total_pnl_matches": true,
+                "win_rate_matches": true
+              },
+              "ledger_trade_count": 8,
+              "ledger_total_pnl": -255.0,
+              "ledger_win_rate": 0.0
+            }
+          }
+        },
+        "failure_mode_observed": "Martingale failure: drawdown acceleration pushed the strategy into capital impairment near or beyond the stop rule."
+      },
+      {
+        "scenario_id": "C_2",
+        "scenario_description": "Alternating choppy path that creates frequent resets but poor net expectancy after escalation cycles.",
+        "generated_path_assumptions": {
+          "pattern_type": "alternating_whipsaw",
+          "bars": 120,
+          "timeframe_minutes": 1,
+          "initial_price": 100.0,
+          "seed": 702,
+          "segments": [
+            {
+              "length": 120,
+              "drift_per_bar": 0.0,
+              "noise_scale": 0.35
+            }
+          ]
+        },
+        "backtest_result": {
+          "summary": {
+            "trade_count": 50,
+            "engine": "deterministic_rule_engine",
+            "starting_equity": 1000.0,
+            "ending_equity": 1024.0,
+            "max_drawdown_stop": 200.0,
+            "max_trade_count_stop": 50
+          },
+          "metrics": {
+            "starting_equity": 1000.0,
+            "ending_equity": 1024.0,
+            "total_pnl": 24.0,
+            "total_return": 0.024,
+            "win_rate": 0.5,
+            "profit_factor": 1.5,
+            "max_drawdown": 15.0,
+            "annualised_sharpe_ratio": 0.284312,
+            "sortino_ratio": 40.105875,
+            "average_trade_duration_minutes": 1.0,
+            "exposure_percentage": 0.420168,
+            "number_of_trades": 50,
+            "largest_losing_streak": 4,
+            "gross_profit": 72.0,
+            "gross_loss": 48.0,
+            "average_trade_return": 4e-06,
+            "annualization_basis_bars_per_year_sqrt": 724.982758,
+            "reconciliation": {
+              "passed": true,
+              "checks": {
+                "trade_count_matches": true,
+                "total_pnl_matches": true,
+                "win_rate_matches": true
+              },
+              "ledger_trade_count": 50,
+              "ledger_total_pnl": 24.0,
+              "ledger_win_rate": 0.5
+            }
+          }
+        },
+        "failure_mode_observed": "Fragility observed: results deteriorated materially under the synthetic stress path."
+      },
+      {
+        "scenario_id": "C_3",
+        "scenario_description": "Gap-like downward shocks that concentrate losses into short clusters and test stop rules.",
+        "generated_path_assumptions": {
+          "pattern_type": "shock_clusters",
+          "bars": 120,
+          "timeframe_minutes": 1,
+          "initial_price": 100.0,
+          "seed": 703,
+          "segments": [
+            {
+              "length": 30,
+              "drift_per_bar": 0.02,
+              "noise_scale": 0.08
+            },
+            {
+              "length": 30,
+              "drift_per_bar": -1.2,
+              "noise_scale": 0.12
+            },
+            {
+              "length": 60,
+              "drift_per_bar": 0.01,
+              "noise_scale": 0.15
+            }
+          ]
+        },
+        "backtest_result": {
+          "summary": {
+            "trade_count": 33,
+            "engine": "deterministic_rule_engine",
+            "starting_equity": 1000.0,
+            "ending_equity": 765.0,
+            "max_drawdown_stop": 200.0,
+            "max_trade_count_stop": 50
+          },
+          "metrics": {
+            "starting_equity": 1000.0,
+            "ending_equity": 765.0,
+            "total_pnl": -235.0,
+            "total_return": -0.235,
+            "win_rate": 0.606061,
+            "profit_factor": 0.099617,
+            "max_drawdown": 255.0,
+            "annualised_sharpe_ratio": 154.48986,
+            "sortino_ratio": 13639.23163,
+            "average_trade_duration_minutes": 1.0,
+            "exposure_percentage": 0.277311,
+            "number_of_trades": 33,
+            "largest_losing_streak": 8,
+            "gross_profit": 26.0,
+            "gross_loss": 261.0,
+            "average_trade_return": 0.002106,
+            "annualization_basis_bars_per_year_sqrt": 724.982758,
+            "reconciliation": {
+              "passed": true,
+              "checks": {
+                "trade_count_matches": true,
+                "total_pnl_matches": true,
+                "win_rate_matches": true
+              },
+              "ledger_trade_count": 33,
+              "ledger_total_pnl": -235.0,
+              "ledger_win_rate": 0.606061
+            }
+          }
+        },
+        "failure_mode_observed": "Martingale failure: drawdown acceleration pushed the strategy into capital impairment near or beyond the stop rule."
+      }
+    ]
+  }
+}

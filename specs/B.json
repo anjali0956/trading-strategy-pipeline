@@ -1,0 +1,62 @@
+{
+  "strategy_id": "B",
+  "instrument": "QQQ",
+  "timeframe": "15m",
+  "data_source": "synthetic_fallback_due_to_fetch_failure",
+  "entry_conditions": [
+    {
+      "condition_id": "initial_scale_in",
+      "expression": "Buy half size when RSI(14) drops below 25, provided it is not in the last 30 minutes of the session.",
+      "indicators_required": [
+        "RSI(14)"
+      ]
+    },
+    {
+      "condition_id": "add_second_half",
+      "expression": "Add the remaining half when RSI(14) drops below 20 while a half-size long is already open.",
+      "indicators_required": [
+        "RSI(14)"
+      ]
+    }
+  ],
+  "exit_conditions": [
+    {
+      "condition_id": "mean_reversion_exit",
+      "expression": "Exit the full long position when RSI(14) reaches 50 or higher."
+    },
+    {
+      "condition_id": "session_exit",
+      "expression": "Exit the full position at the final tradable bar of the day if RSI 50 has not been reached."
+    }
+  ],
+  "position_sizing_rule": "Use one unit of capital per full trade, entered in two equal 0.5-unit tranches.",
+  "stop_loss_rule": null,
+  "take_profit_rule": null,
+  "session_filters": [
+    "No short trades",
+    "No new entries in the last 30 minutes of the session",
+    "Use regular US trading hours only"
+  ],
+  "risk_controls": [
+    "Maximum full exposure is 1 unit",
+    "End-of-day flat rule",
+    "Do not pyramid beyond the second half-size entry"
+  ],
+  "explicit_ambiguities": [
+    {
+      "ambiguity": "The strategy does not say whether RSI thresholds are triggered intrabar or only on bar close.",
+      "assumption_used_for_backtest": "Evaluate RSI and entries using completed 15-minute bar closes only.",
+      "impact_if_different": "Intrabar triggering would usually increase entry frequency and alter average fill prices."
+    },
+    {
+      "ambiguity": "The phrase 'end of day' does not specify whether to exit on the last regular session bar, the official closing print, or any extended-hours bar.",
+      "assumption_used_for_backtest": "Exit on the final regular-hours 15-minute bar ending at 16:00 New York time.",
+      "impact_if_different": "A different exit cutoff changes exposure to late-session reversals and closing gaps."
+    },
+    {
+      "ambiguity": "The text says 'buy half position' without defining portfolio notional, share rounding, or whether a new trade may begin immediately after an exit on the same day.",
+      "assumption_used_for_backtest": "Use a normalized 1.0-unit position split into two 0.5-unit tranches and allow at most one completed trade cycle per day.",
+      "impact_if_different": "Different sizing or same-day re-entry rules materially change turnover, slippage sensitivity, and returns."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "A": [
+    "Session filter: use fixed London timezone offset and skip Wednesdays.",
+    "Breakout entry is evaluated after the 08:00-09:00 London range completes.",
+    "Breakout threshold override for this run: 5.0 pips.",
+    "If both long and short breakout thresholds are touched within the same bar, choose the adverse direction ordering conservatively by evaluating long threshold first for high-touch and short threshold second for low-touch based on bar extremes only.",
+    "If both stop-loss and take-profit are touched in the same bar, assume the stop-loss is hit first unless the strategy explicitly defines otherwise.",
+    "End-of-day exit: force flat on the last bar before the fixed 21:00 London cutoff.",
+    "Position sizing: one unit per trade."
+  ],
+  "B": [
+    "Session filter: use regular-hours bars only and block new entries in the last 30 minutes.",
+    "Indicator timing: evaluate RSI(14) on completed 15-minute bar closes only.",
+    "Partial entry handling: enter 0.5 size below RSI 25.0 and add remaining 0.5 size below RSI 20.0.",
+    "End-of-day exit: close any open position on the final tradable regular-hours bar.",
+    "Position sizing: normalized full size equals 1.0 units."
+  ],
+  "C": [
+    "Outcome model: each 1-minute close-to-close move settles one binary UP prediction.",
+    "Position sizing: start at $1, double after each loss, reset to $1 after each win.",
+    "Maximum drawdown stop: halt immediately after a trade causes drawdown to exceed $200.",
+    "Maximum trade count stop: halt after 50 trades even if drawdown limit is not hit.",
+    "No stop-loss or take-profit exists within a trade because each one-bar contract settles at the next bar."
+  ]
+}

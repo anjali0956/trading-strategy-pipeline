@@ -1,0 +1,374 @@
+{
+  "A": {
+    "strategy_id": "A",
+    "parameter_name": "breakout_threshold_pips",
+    "base_value": 5.0,
+    "sweep_values": [
+      2.5,
+      3.75,
+      5.0,
+      6.25,
+      7.5
+    ],
+    "assumption_note": "Breakout threshold is swept by +/-50% around 5 pips while all other rules remain fixed.",
+    "table": [
+      {
+        "parameter_value": 2.5,
+        "metrics": {
+          "starting_equity": 10000.0,
+          "ending_equity": 9999.994673,
+          "total_pnl": -0.005327,
+          "total_return": -1e-06,
+          "win_rate": 0.384615,
+          "profit_factor": 0.763633,
+          "max_drawdown": 0.012977,
+          "annualised_sharpe_ratio": -24.014178,
+          "sortino_ratio": -93.239187,
+          "average_trade_duration_minutes": 258.461538,
+          "exposure_percentage": 0.155664,
+          "number_of_trades": 13,
+          "largest_losing_streak": 4,
+          "gross_profit": 0.01721,
+          "gross_loss": 0.022537,
+          "average_trade_return": -0.000384,
+          "annualization_basis_bars_per_year_sqrt": 187.189743,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 13,
+            "ledger_total_pnl": -0.005327,
+            "ledger_win_rate": 0.384615
+          }
+        }
+      },
+      {
+        "parameter_value": 3.75,
+        "metrics": {
+          "starting_equity": 10000.0,
+          "ending_equity": 10000.001417,
+          "total_pnl": 0.001417,
+          "total_return": 0.0,
+          "win_rate": 0.461538,
+          "profit_factor": 1.068487,
+          "max_drawdown": 0.010873,
+          "annualised_sharpe_ratio": 5.210822,
+          "sortino_ratio": 20.335295,
+          "average_trade_duration_minutes": 278.076923,
+          "exposure_percentage": 0.167477,
+          "number_of_trades": 13,
+          "largest_losing_streak": 3,
+          "gross_profit": 0.022107,
+          "gross_loss": 0.02069,
+          "average_trade_return": 9e-05,
+          "annualization_basis_bars_per_year_sqrt": 187.189743,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 13,
+            "ledger_total_pnl": 0.001417,
+            "ledger_win_rate": 0.461538
+          }
+        }
+      },
+      {
+        "parameter_value": 5.0,
+        "metrics": {
+          "starting_equity": 10000.0,
+          "ending_equity": 10000.001354,
+          "total_pnl": 0.001354,
+          "total_return": 0.0,
+          "win_rate": 0.461538,
+          "profit_factor": 1.062787,
+          "max_drawdown": 0.011498,
+          "annualised_sharpe_ratio": 4.746801,
+          "sortino_ratio": 19.246778,
+          "average_trade_duration_minutes": 273.461538,
+          "exposure_percentage": 0.164698,
+          "number_of_trades": 13,
+          "largest_losing_streak": 3,
+          "gross_profit": 0.022919,
+          "gross_loss": 0.021565,
+          "average_trade_return": 8.5e-05,
+          "annualization_basis_bars_per_year_sqrt": 187.189743,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 13,
+            "ledger_total_pnl": 0.001354,
+            "ledger_win_rate": 0.461538
+          }
+        }
+      },
+      {
+        "parameter_value": 6.25,
+        "metrics": {
+          "starting_equity": 10000.0,
+          "ending_equity": 10000.010787,
+          "total_pnl": 0.010787,
+          "total_return": 1e-06,
+          "win_rate": 0.538462,
+          "profit_factor": 1.57864,
+          "max_drawdown": 0.008194,
+          "annualised_sharpe_ratio": 38.998546,
+          "sortino_ratio": 160.450159,
+          "average_trade_duration_minutes": 261.923077,
+          "exposure_percentage": 0.157748,
+          "number_of_trades": 13,
+          "largest_losing_streak": 3,
+          "gross_profit": 0.029429,
+          "gross_loss": 0.018642,
+          "average_trade_return": 0.000746,
+          "annualization_basis_bars_per_year_sqrt": 187.189743,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 13,
+            "ledger_total_pnl": 0.010787,
+            "ledger_win_rate": 0.538462
+          }
+        }
+      },
+      {
+        "parameter_value": 7.5,
+        "metrics": {
+          "starting_equity": 10000.0,
+          "ending_equity": 10000.011036,
+          "total_pnl": 0.011036,
+          "total_return": 1e-06,
+          "win_rate": 0.538462,
+          "profit_factor": 1.569101,
+          "max_drawdown": 0.008819,
+          "annualised_sharpe_ratio": 38.492629,
+          "sortino_ratio": 164.22635,
+          "average_trade_duration_minutes": 278.076923,
+          "exposure_percentage": 0.167477,
+          "number_of_trades": 13,
+          "largest_losing_streak": 3,
+          "gross_profit": 0.030428,
+          "gross_loss": 0.019392,
+          "average_trade_return": 0.000763,
+          "annualization_basis_bars_per_year_sqrt": 187.189743,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 13,
+            "ledger_total_pnl": 0.011036,
+            "ledger_win_rate": 0.538462
+          }
+        }
+      }
+    ],
+    "heatmap_style_table": "| breakout_threshold_pips | trades | total_return | max_drawdown | profit_factor |\n|---|---:|---:|---:|---:|\n| 2.5 | 13 | -1e-06 | 0.012977 | 0.763633 |\n| 3.75 | 13 | 0.0 | 0.010873 | 1.068487 |\n| 5.0 | 13 | 0.0 | 0.011498 | 1.062787 |\n| 6.25 | 13 | 1e-06 | 0.008194 | 1.57864 |\n| 7.5 | 13 | 1e-06 | 0.008819 | 1.569101 |",
+    "interpretation": {
+      "provider": "mock",
+      "model": "deterministic-mock",
+      "text": "Strategy A sensitivity interpretation: varying breakout_threshold_pips changes outcomes from -1e-06 to 1e-06, which suggests the parameter surface is moderately stable. The best deterministic result occurs at 6.25, but that should not be treated as an optimized live setting without out-of-sample confirmation."
+    }
+  },
+  "B": {
+    "strategy_id": "B",
+    "parameter_name": "rsi_entry_threshold",
+    "base_value": 25.0,
+    "sweep_values": [
+      12.5,
+      18.75,
+      25.0,
+      31.25,
+      37.5
+    ],
+    "assumption_note": "RSI entry threshold is swept by +/-50% around 25. The add-on threshold is shifted in lockstep using entry threshold minus 5 RSI points.",
+    "table": [
+      {
+        "parameter_value": 12.5,
+        "metrics": {
+          "starting_equity": 10000.0,
+          "ending_equity": 10000.0,
+          "total_pnl": 0,
+          "total_return": 0.0,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "max_drawdown": 0.0,
+          "annualised_sharpe_ratio": 0.0,
+          "sortino_ratio": 0.0,
+          "average_trade_duration_minutes": 0.0,
+          "exposure_percentage": 0.0,
+          "number_of_trades": 0,
+          "largest_losing_streak": 0,
+          "gross_profit": 0.0,
+          "gross_loss": 0.0,
+          "average_trade_return": 0.0,
+          "annualization_basis_bars_per_year_sqrt": 187.189743,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 0,
+            "ledger_total_pnl": 0,
+            "ledger_win_rate": 0.0
+          }
+        }
+      },
+      {
+        "parameter_value": 18.75,
+        "metrics": {
+          "starting_equity": 10000.0,
+          "ending_equity": 10000.0,
+          "total_pnl": 0,
+          "total_return": 0.0,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "max_drawdown": 0.0,
+          "annualised_sharpe_ratio": 0.0,
+          "sortino_ratio": 0.0,
+          "average_trade_duration_minutes": 0.0,
+          "exposure_percentage": 0.0,
+          "number_of_trades": 0,
+          "largest_losing_streak": 0,
+          "gross_profit": 0.0,
+          "gross_loss": 0.0,
+          "average_trade_return": 0.0,
+          "annualization_basis_bars_per_year_sqrt": 187.189743,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 0,
+            "ledger_total_pnl": 0,
+            "ledger_win_rate": 0.0
+          }
+        }
+      },
+      {
+        "parameter_value": 25.0,
+        "metrics": {
+          "starting_equity": 10000.0,
+          "ending_equity": 10000.0,
+          "total_pnl": 0,
+          "total_return": 0.0,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "max_drawdown": 0.0,
+          "annualised_sharpe_ratio": 0.0,
+          "sortino_ratio": 0.0,
+          "average_trade_duration_minutes": 0.0,
+          "exposure_percentage": 0.0,
+          "number_of_trades": 0,
+          "largest_losing_streak": 0,
+          "gross_profit": 0.0,
+          "gross_loss": 0.0,
+          "average_trade_return": 0.0,
+          "annualization_basis_bars_per_year_sqrt": 187.189743,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 0,
+            "ledger_total_pnl": 0,
+            "ledger_win_rate": 0.0
+          }
+        }
+      },
+      {
+        "parameter_value": 31.25,
+        "metrics": {
+          "starting_equity": 10000.0,
+          "ending_equity": 10000.0,
+          "total_pnl": 0,
+          "total_return": 0.0,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "max_drawdown": 0.0,
+          "annualised_sharpe_ratio": 0.0,
+          "sortino_ratio": 0.0,
+          "average_trade_duration_minutes": 0.0,
+          "exposure_percentage": 0.0,
+          "number_of_trades": 0,
+          "largest_losing_streak": 0,
+          "gross_profit": 0.0,
+          "gross_loss": 0.0,
+          "average_trade_return": 0.0,
+          "annualization_basis_bars_per_year_sqrt": 187.189743,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 0,
+            "ledger_total_pnl": 0,
+            "ledger_win_rate": 0.0
+          }
+        }
+      },
+      {
+        "parameter_value": 37.5,
+        "metrics": {
+          "starting_equity": 10000.0,
+          "ending_equity": 10000.891149,
+          "total_pnl": 0.891149,
+          "total_return": 8.9e-05,
+          "win_rate": 1.0,
+          "profit_factor": "inf",
+          "max_drawdown": 0.0,
+          "annualised_sharpe_ratio": 274.517932,
+          "sortino_ratio": 0.0,
+          "average_trade_duration_minutes": 125.0,
+          "exposure_percentage": 0.017373,
+          "number_of_trades": 3,
+          "largest_losing_streak": 0,
+          "gross_profit": 0.891149,
+          "gross_loss": 0.0,
+          "average_trade_return": 0.001504,
+          "annualization_basis_bars_per_year_sqrt": 187.189743,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 3,
+            "ledger_total_pnl": 0.891149,
+            "ledger_win_rate": 1.0
+          }
+        }
+      }
+    ],
+    "heatmap_style_table": "| rsi_entry_threshold | trades | total_return | max_drawdown | profit_factor |\n|---|---:|---:|---:|---:|\n| 12.5 | 0 | 0.0 | 0.0 | 0.0 |\n| 18.75 | 0 | 0.0 | 0.0 | 0.0 |\n| 25.0 | 0 | 0.0 | 0.0 | 0.0 |\n| 31.25 | 0 | 0.0 | 0.0 | 0.0 |\n| 37.5 | 3 | 8.9e-05 | 0.0 | inf |",
+    "interpretation": {
+      "provider": "mock",
+      "model": "deterministic-mock",
+      "text": "Strategy B sensitivity interpretation: only 1 of 5 swept values generated trades, which suggests sharp tuning risk and a fragile parameter surface. The lone active region centers on 37.5, so the result looks highly dependent on threshold placement rather than broadly robust."
+    }
+  }
+}

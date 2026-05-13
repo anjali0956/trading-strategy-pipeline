@@ -1,0 +1,7 @@
+Strategy A critique
+- Overfitting risk: the evidence base is limited to 13 trades, so any apparent edge may be unstable if market structure shifts or if the sample is not representative.
+- Market regime dependence: the result likely depends on the specific volatility and intraday behavior captured in the test window, and the ledger summary shows exit behavior concentrated in {"end_of_day": 2, "stop_loss": 6, "take_profit": 5}.
+- Sensitivity to assumptions: the backtest relies on documented assumptions such as Session filter: use fixed London timezone offset and skip Wednesdays., and different choices could materially alter entries, exits, and exposure.
+- Execution realism: the deterministic engine ignores transaction costs, slippage, latency, spread expansion, and order rejection risk, so realized performance would likely be worse live.
+- Likely failure modes: adverse trend persistence, gaps through intended exits, and changes in session behavior could increase drawdown beyond the historical maximum of 0.011498.
+- Robustness judgment: this result should be treated as fragile until it survives out-of-sample testing, cost modeling, and parameter sensitivity checks.

@@ -1,0 +1,353 @@
+{
+  "A": {
+    "strategy_id": "A",
+    "classification": "stable",
+    "windows": [
+      {
+        "window_index": 1,
+        "start_time": "2024-01-01T00:00:00+00:00",
+        "end_time": "2024-01-05T23:45:00+00:00",
+        "rows": 480,
+        "trade_count": 4,
+        "metrics": {
+          "starting_equity": 10000.0,
+          "ending_equity": 9999.99643,
+          "total_pnl": -0.00357,
+          "total_return": -0.0,
+          "win_rate": 0.25,
+          "profit_factor": 0.455876,
+          "max_drawdown": 0.006561,
+          "annualised_sharpe_ratio": -65.210113,
+          "sortino_ratio": -551.271832,
+          "average_trade_duration_minutes": 435.0,
+          "exposure_percentage": 0.242171,
+          "number_of_trades": 4,
+          "largest_losing_streak": 3,
+          "gross_profit": 0.002991,
+          "gross_loss": 0.006561,
+          "average_trade_return": -0.000826,
+          "annualization_basis_bars_per_year_sqrt": 187.189743,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 4,
+            "ledger_total_pnl": -0.00357,
+            "ledger_win_rate": 0.25
+          }
+        }
+      },
+      {
+        "window_index": 2,
+        "start_time": "2024-01-06T00:00:00+00:00",
+        "end_time": "2024-01-10T23:45:00+00:00",
+        "rows": 480,
+        "trade_count": 4,
+        "metrics": {
+          "starting_equity": 10000.0,
+          "ending_equity": 9999.998826,
+          "total_pnl": -0.001174,
+          "total_return": -0.0,
+          "win_rate": 0.5,
+          "profit_factor": 0.857697,
+          "max_drawdown": 0.004251,
+          "annualised_sharpe_ratio": -12.610586,
+          "sortino_ratio": -253.540657,
+          "average_trade_duration_minutes": 180.0,
+          "exposure_percentage": 0.100209,
+          "number_of_trades": 4,
+          "largest_losing_streak": 1,
+          "gross_profit": 0.007076,
+          "gross_loss": 0.00825,
+          "average_trade_return": -0.000272,
+          "annualization_basis_bars_per_year_sqrt": 187.189743,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 4,
+            "ledger_total_pnl": -0.001174,
+            "ledger_win_rate": 0.5
+          }
+        }
+      },
+      {
+        "window_index": 3,
+        "start_time": "2024-01-11T00:00:00+00:00",
+        "end_time": "2024-01-15T23:45:00+00:00",
+        "rows": 480,
+        "trade_count": 5,
+        "metrics": {
+          "starting_equity": 10000.0,
+          "ending_equity": 10000.006098,
+          "total_pnl": 0.006098,
+          "total_return": 1e-06,
+          "win_rate": 0.6,
+          "profit_factor": 1.902872,
+          "max_drawdown": 0.006754,
+          "annualised_sharpe_ratio": 52.714713,
+          "sortino_ratio": 562.262252,
+          "average_trade_duration_minutes": 219.0,
+          "exposure_percentage": 0.152401,
+          "number_of_trades": 5,
+          "largest_losing_streak": 2,
+          "gross_profit": 0.012852,
+          "gross_loss": 0.006754,
+          "average_trade_return": 0.0011,
+          "annualization_basis_bars_per_year_sqrt": 187.189743,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 5,
+            "ledger_total_pnl": 0.006098,
+            "ledger_win_rate": 0.6
+          }
+        }
+      }
+    ]
+  },
+  "B": {
+    "strategy_id": "B",
+    "classification": "insufficient_data",
+    "windows": [
+      {
+        "window_index": 1,
+        "start_time": "2024-01-01T00:00:00+00:00",
+        "end_time": "2024-01-05T23:45:00+00:00",
+        "rows": 480,
+        "trade_count": 0,
+        "metrics": {
+          "starting_equity": 10000.0,
+          "ending_equity": 10000.0,
+          "total_pnl": 0,
+          "total_return": 0.0,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "max_drawdown": 0.0,
+          "annualised_sharpe_ratio": 0.0,
+          "sortino_ratio": 0.0,
+          "average_trade_duration_minutes": 0.0,
+          "exposure_percentage": 0.0,
+          "number_of_trades": 0,
+          "largest_losing_streak": 0,
+          "gross_profit": 0.0,
+          "gross_loss": 0.0,
+          "average_trade_return": 0.0,
+          "annualization_basis_bars_per_year_sqrt": 187.189743,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 0,
+            "ledger_total_pnl": 0,
+            "ledger_win_rate": 0.0
+          }
+        }
+      },
+      {
+        "window_index": 2,
+        "start_time": "2024-01-06T00:00:00+00:00",
+        "end_time": "2024-01-10T23:45:00+00:00",
+        "rows": 480,
+        "trade_count": 0,
+        "metrics": {
+          "starting_equity": 10000.0,
+          "ending_equity": 10000.0,
+          "total_pnl": 0,
+          "total_return": 0.0,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "max_drawdown": 0.0,
+          "annualised_sharpe_ratio": 0.0,
+          "sortino_ratio": 0.0,
+          "average_trade_duration_minutes": 0.0,
+          "exposure_percentage": 0.0,
+          "number_of_trades": 0,
+          "largest_losing_streak": 0,
+          "gross_profit": 0.0,
+          "gross_loss": 0.0,
+          "average_trade_return": 0.0,
+          "annualization_basis_bars_per_year_sqrt": 187.189743,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 0,
+            "ledger_total_pnl": 0,
+            "ledger_win_rate": 0.0
+          }
+        }
+      },
+      {
+        "window_index": 3,
+        "start_time": "2024-01-11T00:00:00+00:00",
+        "end_time": "2024-01-15T23:45:00+00:00",
+        "rows": 480,
+        "trade_count": 0,
+        "metrics": {
+          "starting_equity": 10000.0,
+          "ending_equity": 10000.0,
+          "total_pnl": 0,
+          "total_return": 0.0,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "max_drawdown": 0.0,
+          "annualised_sharpe_ratio": 0.0,
+          "sortino_ratio": 0.0,
+          "average_trade_duration_minutes": 0.0,
+          "exposure_percentage": 0.0,
+          "number_of_trades": 0,
+          "largest_losing_streak": 0,
+          "gross_profit": 0.0,
+          "gross_loss": 0.0,
+          "average_trade_return": 0.0,
+          "annualization_basis_bars_per_year_sqrt": 187.189743,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 0,
+            "ledger_total_pnl": 0,
+            "ledger_win_rate": 0.0
+          }
+        }
+      }
+    ]
+  },
+  "C": {
+    "strategy_id": "C",
+    "classification": "unstable",
+    "windows": [
+      {
+        "window_index": 1,
+        "start_time": "2024-01-01T00:00:00+00:00",
+        "end_time": "2024-01-01T08:19:00+00:00",
+        "rows": 500,
+        "trade_count": 50,
+        "metrics": {
+          "starting_equity": 1000.0,
+          "ending_equity": 1024.0,
+          "total_pnl": 24.0,
+          "total_return": 0.024,
+          "win_rate": 0.48,
+          "profit_factor": 1.244898,
+          "max_drawdown": 63.0,
+          "annualised_sharpe_ratio": -28.489243,
+          "sortino_ratio": -11438.081059,
+          "average_trade_duration_minutes": 1.0,
+          "exposure_percentage": 0.1002,
+          "number_of_trades": 50,
+          "largest_losing_streak": 6,
+          "gross_profit": 122.0,
+          "gross_loss": 98.0,
+          "average_trade_return": -0.000396,
+          "annualization_basis_bars_per_year_sqrt": 724.982758,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 50,
+            "ledger_total_pnl": 24.0,
+            "ledger_win_rate": 0.48
+          }
+        }
+      },
+      {
+        "window_index": 2,
+        "start_time": "2024-01-01T08:20:00+00:00",
+        "end_time": "2024-01-01T16:39:00+00:00",
+        "rows": 500,
+        "trade_count": 50,
+        "metrics": {
+          "starting_equity": 1000.0,
+          "ending_equity": 766.0,
+          "total_pnl": -234.0,
+          "total_return": -0.234,
+          "win_rate": 0.42,
+          "profit_factor": 0.232787,
+          "max_drawdown": 255.0,
+          "annualised_sharpe_ratio": -116.500917,
+          "sortino_ratio": -39462.250506,
+          "average_trade_duration_minutes": 1.0,
+          "exposure_percentage": 0.1002,
+          "number_of_trades": 50,
+          "largest_losing_streak": 8,
+          "gross_profit": 71.0,
+          "gross_loss": 305.0,
+          "average_trade_return": -0.001566,
+          "annualization_basis_bars_per_year_sqrt": 724.982758,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 50,
+            "ledger_total_pnl": -234.0,
+            "ledger_win_rate": 0.42
+          }
+        }
+      },
+      {
+        "window_index": 3,
+        "start_time": "2024-01-01T16:40:00+00:00",
+        "end_time": "2024-01-02T00:59:00+00:00",
+        "rows": 500,
+        "trade_count": 50,
+        "metrics": {
+          "starting_equity": 1000.0,
+          "ending_equity": 1022.0,
+          "total_pnl": 22.0,
+          "total_return": 0.022,
+          "win_rate": 0.46,
+          "profit_factor": 1.349206,
+          "max_drawdown": 15.0,
+          "annualised_sharpe_ratio": -56.957162,
+          "sortino_ratio": -12002.869239,
+          "average_trade_duration_minutes": 1.0,
+          "exposure_percentage": 0.1002,
+          "number_of_trades": 50,
+          "largest_losing_streak": 4,
+          "gross_profit": 85.0,
+          "gross_loss": 63.0,
+          "average_trade_return": -0.000761,
+          "annualization_basis_bars_per_year_sqrt": 724.982758,
+          "reconciliation": {
+            "passed": true,
+            "checks": {
+              "trade_count_matches": true,
+              "total_pnl_matches": true,
+              "win_rate_matches": true
+            },
+            "ledger_trade_count": 50,
+            "ledger_total_pnl": 22.0,
+            "ledger_win_rate": 0.46
+          }
+        }
+      }
+    ]
+  }
+}

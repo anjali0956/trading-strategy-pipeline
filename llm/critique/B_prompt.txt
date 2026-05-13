@@ -1,0 +1,394 @@
+You are writing a Stage 2 critique for a trading strategy backtest.
+Do not recompute backtest math. Use the provided deterministic metrics and summaries exactly as given.
+Critique the strategy on:
+- overfitting risk
+- market regime dependence
+- sensitivity to assumptions
+- execution realism
+- likely failure modes
+- whether the result appears robust or fragile
+If the strategy uses martingale or loss-escalation sizing, explicitly address:
+- ruin risk
+- path dependency
+- drawdown acceleration
+- why a high win rate may still be misleading
+If martingale or loss escalation is present, explicitly label the strategy high risk.
+Keep the critique analytical, concise, and responsible.
+
+Original strategy text:
+Watch QQQ on 15min. when RSI(14) drops under 25 buy half position, if it goes under 20 add the rest. exit at RSI 50 or end of day whichever first. dont trade in last 30 min. no shorts.
+
+Formal JSON spec:
+{
+  "strategy_id": "B",
+  "instrument": "QQQ",
+  "timeframe": "15m",
+  "data_source": "synthetic_fallback_due_to_fetch_failure",
+  "entry_conditions": [
+    {
+      "condition_id": "initial_scale_in",
+      "expression": "Buy half size when RSI(14) drops below 25, provided it is not in the last 30 minutes of the session.",
+      "indicators_required": [
+        "RSI(14)"
+      ]
+    },
+    {
+      "condition_id": "add_second_half",
+      "expression": "Add the remaining half when RSI(14) drops below 20 while a half-size long is already open.",
+      "indicators_required": [
+        "RSI(14)"
+      ]
+    }
+  ],
+  "exit_conditions": [
+    {
+      "condition_id": "mean_reversion_exit",
+      "expression": "Exit the full long position when RSI(14) reaches 50 or higher."
+    },
+    {
+      "condition_id": "session_exit",
+      "expression": "Exit the full position at the final tradable bar of the day if RSI 50 has not been reached."
+    }
+  ],
+  "position_sizing_rule": "Use one unit of capital per full trade, entered in two equal 0.5-unit tranches.",
+  "stop_loss_rule": null,
+  "take_profit_rule": null,
+  "session_filters": [
+    "No short trades",
+    "No new entries in the last 30 minutes of the session",
+    "Use regular US trading hours only"
+  ],
+  "risk_controls": [
+    "Maximum full exposure is 1 unit",
+    "End-of-day flat rule",
+    "Do not pyramid beyond the second half-size entry"
+  ],
+  "explicit_ambiguities": [
+    {
+      "ambiguity": "The strategy does not say whether RSI thresholds are triggered intrabar or only on bar close.",
+      "assumption_used_for_backtest": "Evaluate RSI and entries using completed 15-minute bar closes only.",
+      "impact_if_different": "Intrabar triggering would usually increase entry frequency and alter average fill prices."
+    },
+    {
+      "ambiguity": "The phrase 'end of day' does not specify whether to exit on the last regular session bar, the official closing print, or any extended-hours bar.",
+      "assumption_used_for_backtest": "Exit on the final regular-hours 15-minute bar ending at 16:00 New York time.",
+      "impact_if_different": "A different exit cutoff changes exposure to late-session reversals and closing gaps."
+    },
+    {
+      "ambiguity": "The text says 'buy half position' without defining portfolio notional, share rounding, or whether a new trade may begin immediately after an exit on the same day.",
+      "assumption_used_for_backtest": "Use a normalized 1.0-unit position split into two 0.5-unit tranches and allow at most one completed trade cycle per day.",
+      "impact_if_different": "Different sizing or same-day re-entry rules materially change turnover, slippage sensitivity, and returns."
+    }
+  ]
+}
+
+Metric summary:
+{
+  "starting_equity": 10000.0,
+  "ending_equity": 10000.0,
+  "total_pnl": 0,
+  "total_return": 0.0,
+  "win_rate": 0.0,
+  "profit_factor": 0.0,
+  "max_drawdown": 0.0,
+  "annualised_sharpe_ratio": 0.0,
+  "sortino_ratio": 0.0,
+  "average_trade_duration_minutes": 0.0,
+  "exposure_percentage": 0.0,
+  "number_of_trades": 0,
+  "largest_losing_streak": 0,
+  "gross_profit": 0.0,
+  "gross_loss": 0.0,
+  "average_trade_return": 0.0,
+  "annualization_basis_bars_per_year_sqrt": 187.189743,
+  "reconciliation": {
+    "passed": true,
+    "checks": {
+      "trade_count_matches": true,
+      "total_pnl_matches": true,
+      "win_rate_matches": true
+    },
+    "ledger_trade_count": 0,
+    "ledger_total_pnl": 0,
+    "ledger_win_rate": 0.0
+  }
+}
+
+Per-trade ledger summary statistics:
+{
+  "trade_count": 0,
+  "total_pnl": 0,
+  "average_pnl": 0.0,
+  "median_pnl": 0.0,
+  "pnl_std_dev": 0.0,
+  "average_return_pct": 0.0,
+  "average_duration_minutes": 0.0,
+  "average_win_pnl": 0.0,
+  "average_loss_pnl": 0.0,
+  "best_trade_pnl": 0.0,
+  "worst_trade_pnl": 0.0,
+  "exit_reason_counts": {}
+}
+
+Equity curve sampled at 50 points:
+[
+  {
+    "sample_index": 0,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 1,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 2,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 3,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 4,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 5,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 6,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 7,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 8,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 9,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 10,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 11,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 12,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 13,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 14,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 15,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 16,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 17,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 18,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 19,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 20,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 21,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 22,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 23,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 24,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 25,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 26,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 27,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 28,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 29,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 30,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 31,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 32,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 33,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 34,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 35,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 36,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 37,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 38,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 39,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 40,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 41,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 42,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 43,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 44,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 45,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 46,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 47,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 48,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 49,
+    "curve_index": 0,
+    "equity": 10000.0
+  }
+]
+
+Documented assumptions:
+[
+  "Session filter: use regular-hours bars only and block new entries in the last 30 minutes.",
+  "Indicator timing: evaluate RSI(14) on completed 15-minute bar closes only.",
+  "Partial entry handling: enter 0.5 size below RSI 25.0 and add remaining 0.5 size below RSI 20.0.",
+  "End-of-day exit: close any open position on the final tradable regular-hours bar.",
+  "Position sizing: normalized full size equals 1.0 units."
+]

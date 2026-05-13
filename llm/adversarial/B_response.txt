@@ -1,0 +1,61 @@
+[
+  {
+    "scenario_id": "B_1",
+    "scenario_description": "Persistent downtrend where oversold conditions deepen instead of mean reverting.",
+    "generated_path_assumptions": {
+      "pattern_type": "persistent_selloff",
+      "bars": 192,
+      "timeframe_minutes": 15,
+      "initial_price": 400.0,
+      "seed": 601,
+      "segments": [
+        {
+          "length": 144,
+          "drift_per_bar": -1.4,
+          "noise_scale": 0.4
+        },
+        {
+          "length": 48,
+          "drift_per_bar": -0.3,
+          "noise_scale": 0.5
+        }
+      ]
+    }
+  },
+  {
+    "scenario_id": "B_2",
+    "scenario_description": "High-volatility chop that repeatedly crosses RSI thresholds but fails to sustain exits cleanly.",
+    "generated_path_assumptions": {
+      "pattern_type": "volatile_chop",
+      "bars": 192,
+      "timeframe_minutes": 15,
+      "initial_price": 400.0,
+      "seed": 602,
+      "segments": [
+        {
+          "length": 192,
+          "drift_per_bar": 0.0,
+          "noise_scale": 2.1
+        }
+      ]
+    }
+  },
+  {
+    "scenario_id": "B_3",
+    "scenario_description": "Strong uptrend with shallow pullbacks that leaves the entry threshold idle for most of the sample.",
+    "generated_path_assumptions": {
+      "pattern_type": "missed_reversion",
+      "bars": 192,
+      "timeframe_minutes": 15,
+      "initial_price": 400.0,
+      "seed": 603,
+      "segments": [
+        {
+          "length": 192,
+          "drift_per_bar": 0.9,
+          "noise_scale": 0.3
+        }
+      ]
+    }
+  }
+]

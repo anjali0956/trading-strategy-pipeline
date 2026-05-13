@@ -1,0 +1,279 @@
+{
+  "strategy_id": "B",
+  "provider": "mock",
+  "model": "deterministic-mock",
+  "ledger_summary_statistics": {
+    "trade_count": 0,
+    "total_pnl": 0,
+    "average_pnl": 0.0,
+    "median_pnl": 0.0,
+    "pnl_std_dev": 0.0,
+    "average_return_pct": 0.0,
+    "average_duration_minutes": 0.0,
+    "average_win_pnl": 0.0,
+    "average_loss_pnl": 0.0,
+    "best_trade_pnl": 0.0,
+    "worst_trade_pnl": 0.0,
+    "exit_reason_counts": {}
+  },
+  "equity_curve_sample_50": [
+    {
+      "sample_index": 0,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 1,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 2,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 3,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 4,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 5,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 6,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 7,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 8,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 9,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 10,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 11,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 12,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 13,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 14,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 15,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 16,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 17,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 18,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 19,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 20,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 21,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 22,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 23,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 24,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 25,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 26,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 27,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 28,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 29,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 30,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 31,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 32,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 33,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 34,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 35,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 36,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 37,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 38,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 39,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 40,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 41,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 42,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 43,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 44,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 45,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 46,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 47,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 48,
+      "curve_index": 0,
+      "equity": 10000.0
+    },
+    {
+      "sample_index": 49,
+      "curve_index": 0,
+      "equity": 10000.0
+    }
+  ],
+  "documented_assumptions": [
+    "Session filter: use regular-hours bars only and block new entries in the last 30 minutes.",
+    "Indicator timing: evaluate RSI(14) on completed 15-minute bar closes only.",
+    "Partial entry handling: enter 0.5 size below RSI 25.0 and add remaining 0.5 size below RSI 20.0.",
+    "End-of-day exit: close any open position on the final tradable regular-hours bar.",
+    "Position sizing: normalized full size equals 1.0 units."
+  ],
+  "critique": "Strategy B critique\n- Overfitting risk: the evidence base is limited to 0 trades, so any apparent edge may be unstable if market structure shifts or if the sample is not representative.\n- Market regime dependence: the result likely depends on the specific volatility and intraday behavior captured in the test window, and the ledger summary shows exit behavior concentrated in {}.\n- Sensitivity to assumptions: the backtest relies on documented assumptions such as Session filter: use regular-hours bars only and block new entries in the last 30 minutes., and different choices could materially alter entries, exits, and exposure.\n- Execution realism: the deterministic engine ignores transaction costs, slippage, latency, spread expansion, and order rejection risk, so realized performance would likely be worse live.\n- Likely failure modes: adverse trend persistence, gaps through intended exits, and changes in session behavior could increase drawdown beyond the historical maximum of 0.0.\n- Robustness judgment: this result should be treated as fragile until it survives out-of-sample testing, cost modeling, and parameter sensitivity checks."
+}

@@ -1,0 +1,7 @@
+Strategy B critique
+- Overfitting risk: the evidence base is limited to 0 trades, so any apparent edge may be unstable if market structure shifts or if the sample is not representative.
+- Market regime dependence: the result likely depends on the specific volatility and intraday behavior captured in the test window, and the ledger summary shows exit behavior concentrated in {}.
+- Sensitivity to assumptions: the backtest relies on documented assumptions such as Session filter: use regular-hours bars only and block new entries in the last 30 minutes., and different choices could materially alter entries, exits, and exposure.
+- Execution realism: the deterministic engine ignores transaction costs, slippage, latency, spread expansion, and order rejection risk, so realized performance would likely be worse live.
+- Likely failure modes: adverse trend persistence, gaps through intended exits, and changes in session behavior could increase drawdown beyond the historical maximum of 0.0.
+- Robustness judgment: this result should be treated as fragile until it survives out-of-sample testing, cost modeling, and parameter sensitivity checks.

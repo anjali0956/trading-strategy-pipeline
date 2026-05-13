@@ -1,0 +1,71 @@
+[
+  {
+    "scenario_id": "C_1",
+    "scenario_description": "Long clustered losing streak designed to trigger martingale drawdown acceleration quickly.",
+    "generated_path_assumptions": {
+      "pattern_type": "loss_streak",
+      "bars": 120,
+      "timeframe_minutes": 1,
+      "initial_price": 100.0,
+      "seed": 701,
+      "segments": [
+        {
+          "length": 40,
+          "drift_per_bar": -0.4,
+          "noise_scale": 0.05
+        },
+        {
+          "length": 80,
+          "drift_per_bar": 0.05,
+          "noise_scale": 0.08
+        }
+      ]
+    }
+  },
+  {
+    "scenario_id": "C_2",
+    "scenario_description": "Alternating choppy path that creates frequent resets but poor net expectancy after escalation cycles.",
+    "generated_path_assumptions": {
+      "pattern_type": "alternating_whipsaw",
+      "bars": 120,
+      "timeframe_minutes": 1,
+      "initial_price": 100.0,
+      "seed": 702,
+      "segments": [
+        {
+          "length": 120,
+          "drift_per_bar": 0.0,
+          "noise_scale": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "scenario_id": "C_3",
+    "scenario_description": "Gap-like downward shocks that concentrate losses into short clusters and test stop rules.",
+    "generated_path_assumptions": {
+      "pattern_type": "shock_clusters",
+      "bars": 120,
+      "timeframe_minutes": 1,
+      "initial_price": 100.0,
+      "seed": 703,
+      "segments": [
+        {
+          "length": 30,
+          "drift_per_bar": 0.02,
+          "noise_scale": 0.08
+        },
+        {
+          "length": 30,
+          "drift_per_bar": -1.2,
+          "noise_scale": 0.12
+        },
+        {
+          "length": 60,
+          "drift_per_bar": 0.01,
+          "noise_scale": 0.15
+        }
+      ]
+    }
+  }
+]

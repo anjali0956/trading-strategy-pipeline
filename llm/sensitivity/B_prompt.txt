@@ -1,0 +1,57 @@
+Interpret the deterministic parameter sensitivity results below.
+Do not recompute performance metrics.
+Comment on whether the strategy looks robust or fragile to the parameter changes, whether there is evidence of sharp tuning risk, and whether the results suggest a flat or unstable response surface.
+Keep the interpretation concise and analytical.
+
+Strategy: B - RSI mean reversion on US tech
+Parameter swept: rsi_entry_threshold
+Base value: 25.0
+Assumption note: RSI entry threshold is swept by +/-50% around 25. The add-on threshold is shifted in lockstep using entry threshold minus 5 RSI points.
+
+Sweep results summary:
+[
+  {
+    "parameter_value": 12.5,
+    "number_of_trades": 0,
+    "total_return": 0.0,
+    "profit_factor": 0.0,
+    "max_drawdown": 0.0
+  },
+  {
+    "parameter_value": 18.75,
+    "number_of_trades": 0,
+    "total_return": 0.0,
+    "profit_factor": 0.0,
+    "max_drawdown": 0.0
+  },
+  {
+    "parameter_value": 25.0,
+    "number_of_trades": 0,
+    "total_return": 0.0,
+    "profit_factor": 0.0,
+    "max_drawdown": 0.0
+  },
+  {
+    "parameter_value": 31.25,
+    "number_of_trades": 0,
+    "total_return": 0.0,
+    "profit_factor": 0.0,
+    "max_drawdown": 0.0
+  },
+  {
+    "parameter_value": 37.5,
+    "number_of_trades": 3,
+    "total_return": 8.9e-05,
+    "profit_factor": "inf",
+    "max_drawdown": 0.0
+  }
+]
+
+Heatmap-style table:
+| rsi_entry_threshold | trades | total_return | max_drawdown | profit_factor |
+|---|---:|---:|---:|---:|
+| 12.5 | 0 | 0.0 | 0.0 | 0.0 |
+| 18.75 | 0 | 0.0 | 0.0 | 0.0 |
+| 25.0 | 0 | 0.0 | 0.0 | 0.0 |
+| 31.25 | 0 | 0.0 | 0.0 | 0.0 |
+| 37.5 | 3 | 8.9e-05 | 0.0 | inf |

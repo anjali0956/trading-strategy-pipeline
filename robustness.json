@@ -1,0 +1,20 @@
+{
+  "A": {
+    "test_name": "deterministic_10_percent_pnl_stress",
+    "baseline_total_pnl": 0.001354,
+    "stressed_total_pnl": -0.003094,
+    "stress_pnl_delta": -0.004448
+  },
+  "B": {
+    "test_name": "deterministic_10_percent_pnl_stress",
+    "baseline_total_pnl": 0,
+    "stressed_total_pnl": 0,
+    "stress_pnl_delta": 0
+  },
+  "C": {
+    "test_name": "deterministic_10_percent_pnl_stress",
+    "baseline_total_pnl": 24.0,
+    "stressed_total_pnl": 2.0,
+    "stress_pnl_delta": -22.0
+  }
+}

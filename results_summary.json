@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-05-13T09:55:35.098596+00:00",
+  "strategies": [
+    "A",
+    "B",
+    "C"
+  ],
+  "output_dir": ".",
+  "llm_provider": "mock",
+  "report_path": "report.md",
+  "validation": {
+    "artifact_check_passed": true,
+    "missing_artifacts": [],
+    "stage_history_matches_required_order": true
+  }
+}

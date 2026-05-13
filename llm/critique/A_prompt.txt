@@ -1,0 +1,406 @@
+You are writing a Stage 2 critique for a trading strategy backtest.
+Do not recompute backtest math. Use the provided deterministic metrics and summaries exactly as given.
+Critique the strategy on:
+- overfitting risk
+- market regime dependence
+- sensitivity to assumptions
+- execution realism
+- likely failure modes
+- whether the result appears robust or fragile
+If the strategy uses martingale or loss-escalation sizing, explicitly address:
+- ruin risk
+- path dependency
+- drawdown acceleration
+- why a high win rate may still be misleading
+If martingale or loss escalation is present, explicitly label the strategy high risk.
+Keep the critique analytical, concise, and responsible.
+
+Original strategy text:
+I trade EURUSD on the London open. Wait for the first hour after 8am London. Mark the high and low of that hour. If price breaks the high by 5 pips, go long with stop at the low and target 1.5x risk. Opposite for short. Skip Wednesdays cause of news. Close everything before NY close.
+
+Formal JSON spec:
+{
+  "strategy_id": "A",
+  "instrument": "EURUSD=X",
+  "timeframe": "15m bars used to approximate London-open logic",
+  "data_source": "synthetic_fallback_due_to_fetch_failure",
+  "entry_conditions": [
+    {
+      "condition_id": "range_break_long",
+      "expression": "After the 08:00-09:00 London range is fixed, go long when price trades 5 pips above the range high.",
+      "indicators_required": [
+        "session range high",
+        "pip offset"
+      ]
+    },
+    {
+      "condition_id": "range_break_short",
+      "expression": "After the 08:00-09:00 London range is fixed, go short when price trades 5 pips below the range low.",
+      "indicators_required": [
+        "session range low",
+        "pip offset"
+      ]
+    }
+  ],
+  "exit_conditions": [
+    {
+      "condition_id": "stop_loss",
+      "expression": "Exit long at the range low or short at the range high."
+    },
+    {
+      "condition_id": "take_profit",
+      "expression": "Exit at 1.5 times initial risk from entry."
+    },
+    {
+      "condition_id": "session_cutoff",
+      "expression": "Close any open position before the assumed New York close cutoff."
+    }
+  ],
+  "position_sizing_rule": "Risk a fixed 1 unit of notional per trade for deterministic backtests.",
+  "stop_loss_rule": "For long trades stop at first-hour low; for short trades stop at first-hour high.",
+  "take_profit_rule": "Target equals 1.5 times the initial stop distance.",
+  "session_filters": [
+    "Use London local time",
+    "Skip all Wednesdays",
+    "Allow at most one breakout direction per day"
+  ],
+  "risk_controls": [
+    "One concurrent position maximum",
+    "Force flat before New York close",
+    "Do not enter before the first hour range is complete"
+  ],
+  "explicit_ambiguities": [
+    {
+      "ambiguity": "The phrase 'first hour after 8am London' does not state whether the range is 08:00-08:59 or begins after 08:00 and ends at 09:00.",
+      "assumption_used_for_backtest": "Use the 08:00-09:00 London time window and trade breakouts only after 09:00.",
+      "impact_if_different": "A different range window changes both breakout levels and trade frequency, which can materially change PnL."
+    },
+    {
+      "ambiguity": "The text says to close everything before New York close but does not define the exact clock time or whether broker session close is intended.",
+      "assumption_used_for_backtest": "Force flat at 21:00 Europe/London as a deterministic proxy for before New York cash close.",
+      "impact_if_different": "Earlier or later forced exits change holding time and whether targets or stops are reached intraday."
+    },
+    {
+      "ambiguity": "The strategy does not say how to resolve cases where both breakout levels are touched on the same bar or day.",
+      "assumption_used_for_backtest": "Take only the first threshold touched after the range completes and ignore the opposite side for that day.",
+      "impact_if_different": "Allowing both sides or choosing a different intrabar priority can reverse the daily outcome."
+    }
+  ]
+}
+
+Metric summary:
+{
+  "starting_equity": 10000.0,
+  "ending_equity": 10000.001354,
+  "total_pnl": 0.001354,
+  "total_return": 0.0,
+  "win_rate": 0.461538,
+  "profit_factor": 1.062787,
+  "max_drawdown": 0.011498,
+  "annualised_sharpe_ratio": 4.746801,
+  "sortino_ratio": 19.246778,
+  "average_trade_duration_minutes": 273.461538,
+  "exposure_percentage": 0.164698,
+  "number_of_trades": 13,
+  "largest_losing_streak": 3,
+  "gross_profit": 0.022919,
+  "gross_loss": 0.021565,
+  "average_trade_return": 8.5e-05,
+  "annualization_basis_bars_per_year_sqrt": 187.189743,
+  "reconciliation": {
+    "passed": true,
+    "checks": {
+      "trade_count_matches": true,
+      "total_pnl_matches": true,
+      "win_rate_matches": true
+    },
+    "ledger_trade_count": 13,
+    "ledger_total_pnl": 0.001354,
+    "ledger_win_rate": 0.461538
+  }
+}
+
+Per-trade ledger summary statistics:
+{
+  "trade_count": 13,
+  "total_pnl": 0.001354,
+  "average_pnl": 0.000104,
+  "median_pnl": -0.001863,
+  "pnl_std_dev": 0.003559,
+  "average_return_pct": 8.5e-05,
+  "average_duration_minutes": 273.461538,
+  "average_win_pnl": 0.00382,
+  "average_loss_pnl": -0.003081,
+  "best_trade_pnl": 0.005435,
+  "worst_trade_pnl": -0.004251,
+  "exit_reason_counts": {
+    "end_of_day": 2,
+    "stop_loss": 6,
+    "take_profit": 5
+  }
+}
+
+Equity curve sampled at 50 points:
+[
+  {
+    "sample_index": 0,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 1,
+    "curve_index": 0,
+    "equity": 10000.0
+  },
+  {
+    "sample_index": 2,
+    "curve_index": 1,
+    "equity": 9999.998137
+  },
+  {
+    "sample_index": 3,
+    "curve_index": 1,
+    "equity": 9999.998137
+  },
+  {
+    "sample_index": 4,
+    "curve_index": 1,
+    "equity": 9999.998137
+  },
+  {
+    "sample_index": 5,
+    "curve_index": 1,
+    "equity": 9999.998137
+  },
+  {
+    "sample_index": 6,
+    "curve_index": 2,
+    "equity": 9999.995654
+  },
+  {
+    "sample_index": 7,
+    "curve_index": 2,
+    "equity": 9999.995654
+  },
+  {
+    "sample_index": 8,
+    "curve_index": 2,
+    "equity": 9999.995654
+  },
+  {
+    "sample_index": 9,
+    "curve_index": 2,
+    "equity": 9999.995654
+  },
+  {
+    "sample_index": 10,
+    "curve_index": 3,
+    "equity": 9999.993439
+  },
+  {
+    "sample_index": 11,
+    "curve_index": 3,
+    "equity": 9999.993439
+  },
+  {
+    "sample_index": 12,
+    "curve_index": 3,
+    "equity": 9999.993439
+  },
+  {
+    "sample_index": 13,
+    "curve_index": 3,
+    "equity": 9999.993439
+  },
+  {
+    "sample_index": 14,
+    "curve_index": 4,
+    "equity": 9999.99643
+  },
+  {
+    "sample_index": 15,
+    "curve_index": 4,
+    "equity": 9999.99643
+  },
+  {
+    "sample_index": 16,
+    "curve_index": 4,
+    "equity": 9999.99643
+  },
+  {
+    "sample_index": 17,
+    "curve_index": 5,
+    "equity": 9999.992431
+  },
+  {
+    "sample_index": 18,
+    "curve_index": 5,
+    "equity": 9999.992431
+  },
+  {
+    "sample_index": 19,
+    "curve_index": 5,
+    "equity": 9999.992431
+  },
+  {
+    "sample_index": 20,
+    "curve_index": 5,
+    "equity": 9999.992431
+  },
+  {
+    "sample_index": 21,
+    "curve_index": 6,
+    "equity": 9999.995233
+  },
+  {
+    "sample_index": 22,
+    "curve_index": 6,
+    "equity": 9999.995233
+  },
+  {
+    "sample_index": 23,
+    "curve_index": 6,
+    "equity": 9999.995233
+  },
+  {
+    "sample_index": 24,
+    "curve_index": 6,
+    "equity": 9999.995233
+  },
+  {
+    "sample_index": 25,
+    "curve_index": 7,
+    "equity": 9999.999507
+  },
+  {
+    "sample_index": 26,
+    "curve_index": 7,
+    "equity": 9999.999507
+  },
+  {
+    "sample_index": 27,
+    "curve_index": 7,
+    "equity": 9999.999507
+  },
+  {
+    "sample_index": 28,
+    "curve_index": 7,
+    "equity": 9999.999507
+  },
+  {
+    "sample_index": 29,
+    "curve_index": 8,
+    "equity": 9999.995256
+  },
+  {
+    "sample_index": 30,
+    "curve_index": 8,
+    "equity": 9999.995256
+  },
+  {
+    "sample_index": 31,
+    "curve_index": 8,
+    "equity": 9999.995256
+  },
+  {
+    "sample_index": 32,
+    "curve_index": 8,
+    "equity": 9999.995256
+  },
+  {
+    "sample_index": 33,
+    "curve_index": 9,
+    "equity": 9999.991583
+  },
+  {
+    "sample_index": 34,
+    "curve_index": 9,
+    "equity": 9999.991583
+  },
+  {
+    "sample_index": 35,
+    "curve_index": 9,
+    "equity": 9999.991583
+  },
+  {
+    "sample_index": 36,
+    "curve_index": 10,
+    "equity": 9999.988502
+  },
+  {
+    "sample_index": 37,
+    "curve_index": 10,
+    "equity": 9999.988502
+  },
+  {
+    "sample_index": 38,
+    "curve_index": 10,
+    "equity": 9999.988502
+  },
+  {
+    "sample_index": 39,
+    "curve_index": 10,
+    "equity": 9999.988502
+  },
+  {
+    "sample_index": 40,
+    "curve_index": 11,
+    "equity": 9999.99296
+  },
+  {
+    "sample_index": 41,
+    "curve_index": 11,
+    "equity": 9999.99296
+  },
+  {
+    "sample_index": 42,
+    "curve_index": 11,
+    "equity": 9999.99296
+  },
+  {
+    "sample_index": 43,
+    "curve_index": 11,
+    "equity": 9999.99296
+  },
+  {
+    "sample_index": 44,
+    "curve_index": 12,
+    "equity": 9999.998395
+  },
+  {
+    "sample_index": 45,
+    "curve_index": 12,
+    "equity": 9999.998395
+  },
+  {
+    "sample_index": 46,
+    "curve_index": 12,
+    "equity": 9999.998395
+  },
+  {
+    "sample_index": 47,
+    "curve_index": 12,
+    "equity": 9999.998395
+  },
+  {
+    "sample_index": 48,
+    "curve_index": 13,
+    "equity": 10000.001354
+  },
+  {
+    "sample_index": 49,
+    "curve_index": 13,
+    "equity": 10000.001354
+  }
+]
+
+Documented assumptions:
+[
+  "Session filter: use fixed London timezone offset and skip Wednesdays.",
+  "Breakout entry is evaluated after the 08:00-09:00 London range completes.",
+  "Breakout threshold override for this run: 5.0 pips.",
+  "If both long and short breakout thresholds are touched within the same bar, choose the adverse direction ordering conservatively by evaluating long threshold first for high-touch and short threshold second for low-touch based on bar extremes only.",
+  "If both stop-loss and take-profit are touched in the same bar, assume the stop-loss is hit first unless the strategy explicitly defines otherwise.",
+  "End-of-day exit: force flat on the last bar before the fixed 21:00 London cutoff.",
+  "Position sizing: one unit per trade."
+]

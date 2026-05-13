@@ -1,0 +1,392 @@
+You are writing a Stage 2 critique for a trading strategy backtest.
+Do not recompute backtest math. Use the provided deterministic metrics and summaries exactly as given.
+Critique the strategy on:
+- overfitting risk
+- market regime dependence
+- sensitivity to assumptions
+- execution realism
+- likely failure modes
+- whether the result appears robust or fragile
+If the strategy uses martingale or loss-escalation sizing, explicitly address:
+- ruin risk
+- path dependency
+- drawdown acceleration
+- why a high win rate may still be misleading
+If martingale or loss escalation is present, explicitly label the strategy high risk.
+Keep the critique analytical, concise, and responsible.
+
+Original strategy text:
+On Volatility 75 Index 1min — fixed $1 stake, predict UP. If lose, double stake on next tick. Reset to $1 after a win. Stop trading session if drawdown > $200 OR after 50 trades, whichever first.
+
+Formal JSON spec:
+{
+  "strategy_id": "C",
+  "instrument": "VOLATILITY_75_SYNTHETIC",
+  "timeframe": "1m tick-equivalent bars",
+  "data_source": "synthetic_simulation",
+  "entry_conditions": [
+    {
+      "condition_id": "binary_up_bet",
+      "expression": "Enter a long-direction binary bet on the next 1-minute move with the current martingale stake.",
+      "indicators_required": []
+    }
+  ],
+  "exit_conditions": [
+    {
+      "condition_id": "win_reset",
+      "expression": "After a winning trade, reset the stake to $1 and continue if session controls still allow."
+    },
+    {
+      "condition_id": "loss_double",
+      "expression": "After a losing trade, double the stake for the next bet if risk controls have not stopped the session."
+    },
+    {
+      "condition_id": "session_stop",
+      "expression": "Stop the session when drawdown exceeds $200 or after 50 trades, whichever happens first."
+    }
+  ],
+  "position_sizing_rule": "Start at $1 and double after each loss; reset to $1 after each win.",
+  "stop_loss_rule": null,
+  "take_profit_rule": null,
+  "session_filters": [
+    "One bet per tick-equivalent 1-minute step",
+    "Long direction only"
+  ],
+  "risk_controls": [
+    "Stop after 50 trades",
+    "Stop if drawdown is greater than $200",
+    "Reset stake after every win"
+  ],
+  "explicit_ambiguities": [
+    {
+      "ambiguity": "The description mixes tick-style contract language with a 1-minute timeframe and does not define the exact event that settles a bet.",
+      "assumption_used_for_backtest": "Treat each 1-minute close-to-close movement as one tick-equivalent binary outcome.",
+      "impact_if_different": "Using true ticks instead of 1-minute steps changes both win rate distribution and the pace of drawdown."
+    },
+    {
+      "ambiguity": "The payout model is not stated, including whether a correct UP prediction returns stake plus profit, has house edge, or has contract-specific fees.",
+      "assumption_used_for_backtest": "Use an even-money payoff of plus stake on wins and minus stake on losses with zero fees.",
+      "impact_if_different": "Any negative edge or fees make martingale losses compound faster and can overwhelm occasional resets."
+    },
+    {
+      "ambiguity": "The session rule says stop if drawdown is greater than $200 but does not define starting equity or whether the threshold is checked before or after settling a trade.",
+      "assumption_used_for_backtest": "Use a starting equity of $1,000 and stop immediately after a trade causes equity drawdown to exceed $200.",
+      "impact_if_different": "A different bankroll or monitoring rule changes ruin probability and whether the 50-trade cap is reached."
+    }
+  ]
+}
+
+Metric summary:
+{
+  "starting_equity": 1000.0,
+  "ending_equity": 1024.0,
+  "total_pnl": 24.0,
+  "total_return": 0.024,
+  "win_rate": 0.48,
+  "profit_factor": 1.244898,
+  "max_drawdown": 63.0,
+  "annualised_sharpe_ratio": -28.489243,
+  "sortino_ratio": -11438.081059,
+  "average_trade_duration_minutes": 1.0,
+  "exposure_percentage": 0.033356,
+  "number_of_trades": 50,
+  "largest_losing_streak": 6,
+  "gross_profit": 122.0,
+  "gross_loss": 98.0,
+  "average_trade_return": -0.000396,
+  "annualization_basis_bars_per_year_sqrt": 724.982758,
+  "reconciliation": {
+    "passed": true,
+    "checks": {
+      "trade_count_matches": true,
+      "total_pnl_matches": true,
+      "win_rate_matches": true
+    },
+    "ledger_trade_count": 50,
+    "ledger_total_pnl": 24.0,
+    "ledger_win_rate": 0.48
+  }
+}
+
+Per-trade ledger summary statistics:
+{
+  "trade_count": 50,
+  "total_pnl": 24.0,
+  "average_pnl": 0.48,
+  "median_pnl": -1.0,
+  "pnl_std_dev": 10.774488,
+  "average_return_pct": -0.000396,
+  "average_duration_minutes": 1.0,
+  "average_win_pnl": 5.083333,
+  "average_loss_pnl": -3.769231,
+  "best_trade_pnl": 64.0,
+  "worst_trade_pnl": -32.0,
+  "exit_reason_counts": {
+    "win_reset": 23,
+    "loss_double": 26,
+    "max_trade_count_stop": 1
+  }
+}
+
+Equity curve sampled at 50 points:
+[
+  {
+    "sample_index": 0,
+    "curve_index": 0,
+    "equity": 1000.0
+  },
+  {
+    "sample_index": 1,
+    "curve_index": 1,
+    "equity": 1001.0
+  },
+  {
+    "sample_index": 2,
+    "curve_index": 2,
+    "equity": 1000.0
+  },
+  {
+    "sample_index": 3,
+    "curve_index": 3,
+    "equity": 1002.0
+  },
+  {
+    "sample_index": 4,
+    "curve_index": 4,
+    "equity": 1003.0
+  },
+  {
+    "sample_index": 5,
+    "curve_index": 5,
+    "equity": 1002.0
+  },
+  {
+    "sample_index": 6,
+    "curve_index": 6,
+    "equity": 1000.0
+  },
+  {
+    "sample_index": 7,
+    "curve_index": 7,
+    "equity": 996.0
+  },
+  {
+    "sample_index": 8,
+    "curve_index": 8,
+    "equity": 1004.0
+  },
+  {
+    "sample_index": 9,
+    "curve_index": 9,
+    "equity": 1003.0
+  },
+  {
+    "sample_index": 10,
+    "curve_index": 10,
+    "equity": 1001.0
+  },
+  {
+    "sample_index": 11,
+    "curve_index": 11,
+    "equity": 1005.0
+  },
+  {
+    "sample_index": 12,
+    "curve_index": 12,
+    "equity": 1006.0
+  },
+  {
+    "sample_index": 13,
+    "curve_index": 13,
+    "equity": 1007.0
+  },
+  {
+    "sample_index": 14,
+    "curve_index": 14,
+    "equity": 1006.0
+  },
+  {
+    "sample_index": 15,
+    "curve_index": 15,
+    "equity": 1008.0
+  },
+  {
+    "sample_index": 16,
+    "curve_index": 16,
+    "equity": 1007.0
+  },
+  {
+    "sample_index": 17,
+    "curve_index": 17,
+    "equity": 1005.0
+  },
+  {
+    "sample_index": 18,
+    "curve_index": 18,
+    "equity": 1001.0
+  },
+  {
+    "sample_index": 19,
+    "curve_index": 19,
+    "equity": 1009.0
+  },
+  {
+    "sample_index": 20,
+    "curve_index": 20,
+    "equity": 1010.0
+  },
+  {
+    "sample_index": 21,
+    "curve_index": 21,
+    "equity": 1009.0
+  },
+  {
+    "sample_index": 22,
+    "curve_index": 22,
+    "equity": 1011.0
+  },
+  {
+    "sample_index": 23,
+    "curve_index": 23,
+    "equity": 1012.0
+  },
+  {
+    "sample_index": 24,
+    "curve_index": 24,
+    "equity": 1013.0
+  },
+  {
+    "sample_index": 25,
+    "curve_index": 26,
+    "equity": 1013.0
+  },
+  {
+    "sample_index": 26,
+    "curve_index": 27,
+    "equity": 1011.0
+  },
+  {
+    "sample_index": 27,
+    "curve_index": 28,
+    "equity": 1015.0
+  },
+  {
+    "sample_index": 28,
+    "curve_index": 29,
+    "equity": 1014.0
+  },
+  {
+    "sample_index": 29,
+    "curve_index": 30,
+    "equity": 1012.0
+  },
+  {
+    "sample_index": 30,
+    "curve_index": 31,
+    "equity": 1016.0
+  },
+  {
+    "sample_index": 31,
+    "curve_index": 32,
+    "equity": 1017.0
+  },
+  {
+    "sample_index": 32,
+    "curve_index": 33,
+    "equity": 1018.0
+  },
+  {
+    "sample_index": 33,
+    "curve_index": 34,
+    "equity": 1017.0
+  },
+  {
+    "sample_index": 34,
+    "curve_index": 35,
+    "equity": 1015.0
+  },
+  {
+    "sample_index": 35,
+    "curve_index": 36,
+    "equity": 1011.0
+  },
+  {
+    "sample_index": 36,
+    "curve_index": 37,
+    "equity": 1019.0
+  },
+  {
+    "sample_index": 37,
+    "curve_index": 38,
+    "equity": 1020.0
+  },
+  {
+    "sample_index": 38,
+    "curve_index": 39,
+    "equity": 1019.0
+  },
+  {
+    "sample_index": 39,
+    "curve_index": 40,
+    "equity": 1017.0
+  },
+  {
+    "sample_index": 40,
+    "curve_index": 41,
+    "equity": 1013.0
+  },
+  {
+    "sample_index": 41,
+    "curve_index": 42,
+    "equity": 1005.0
+  },
+  {
+    "sample_index": 42,
+    "curve_index": 43,
+    "equity": 989.0
+  },
+  {
+    "sample_index": 43,
+    "curve_index": 44,
+    "equity": 957.0
+  },
+  {
+    "sample_index": 44,
+    "curve_index": 45,
+    "equity": 1021.0
+  },
+  {
+    "sample_index": 45,
+    "curve_index": 46,
+    "equity": 1020.0
+  },
+  {
+    "sample_index": 46,
+    "curve_index": 47,
+    "equity": 1022.0
+  },
+  {
+    "sample_index": 47,
+    "curve_index": 48,
+    "equity": 1023.0
+  },
+  {
+    "sample_index": 48,
+    "curve_index": 49,
+    "equity": 1022.0
+  },
+  {
+    "sample_index": 49,
+    "curve_index": 50,
+    "equity": 1024.0
+  }
+]
+
+Documented assumptions:
+[
+  "Outcome model: each 1-minute close-to-close move settles one binary UP prediction.",
+  "Position sizing: start at $1, double after each loss, reset to $1 after each win.",
+  "Maximum drawdown stop: halt immediately after a trade causes drawdown to exceed $200.",
+  "Maximum trade count stop: halt after 50 trades even if drawdown limit is not hit.",
+  "No stop-loss or take-profit exists within a trade because each one-bar contract settles at the next bar."
+]

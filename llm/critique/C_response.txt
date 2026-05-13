@@ -1,0 +1,12 @@
+Strategy C critique
+- Overfitting risk: the evidence base is limited to 50 trades, so any apparent edge may be unstable if market structure shifts or if the sample is not representative.
+- Market regime dependence: the result likely depends on the specific volatility and intraday behavior captured in the test window, and the ledger summary shows exit behavior concentrated in {"win_reset": 23, "loss_double": 26, "max_trade_count_stop": 1}.
+- Sensitivity to assumptions: the backtest relies on documented assumptions such as Outcome model: each 1-minute close-to-close move settles one binary UP prediction., and different choices could materially alter entries, exits, and exposure.
+- Execution realism: the deterministic engine ignores transaction costs, slippage, latency, spread expansion, and order rejection risk, so realized performance would likely be worse live.
+- Likely failure modes: adverse trend persistence, gaps through intended exits, and changes in session behavior could increase drawdown beyond the historical maximum of 63.0.
+- Robustness judgment: this result should be treated as fragile until it survives out-of-sample testing, cost modeling, and parameter sensitivity checks.
+- High risk warning: this is a martingale or loss-escalation strategy and should be treated as high risk.
+- Ruin risk: a sufficiently long loss streak can force stake growth faster than capital can safely absorb, even if the stopping rule looks conservative.
+- Path dependency: outcome quality depends heavily on the exact sequencing of wins and losses rather than just the average hit rate.
+- Drawdown acceleration: each consecutive loss increases the next stake, so drawdown can expand non-linearly and overwhelm prior small gains.
+- Why win rate may mislead: even if the win rate looks acceptable at 0.48, one clustered losing streak can erase many small wins because downside size grows with each loss.

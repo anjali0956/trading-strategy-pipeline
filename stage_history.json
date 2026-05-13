@@ -1,0 +1,100 @@
+[
+  {
+    "stage": "INIT",
+    "timestamp": "2026-05-13T09:55:33.975751+00:00",
+    "details": {
+      "message": "pipeline initialized"
+    }
+  },
+  {
+    "stage": "STRATEGIES_LOADED",
+    "timestamp": "2026-05-13T09:55:33.976752+00:00",
+    "details": {
+      "count": 3,
+      "source": "strategies.json"
+    }
+  },
+  {
+    "stage": "DATA_FETCHED_OR_SIMULATED",
+    "timestamp": "2026-05-13T09:55:34.910850+00:00",
+    "details": {
+      "datasets": 3
+    }
+  },
+  {
+    "stage": "STRATEGIES_FORMALISED",
+    "timestamp": "2026-05-13T09:55:34.919013+00:00",
+    "details": {
+      "provider": "mock",
+      "count": 3
+    }
+  },
+  {
+    "stage": "SPECS_VALIDATED",
+    "timestamp": "2026-05-13T09:55:34.920012+00:00",
+    "details": {
+      "count": 3
+    }
+  },
+  {
+    "stage": "BACKTESTS_EXECUTED",
+    "timestamp": "2026-05-13T09:55:34.989247+00:00",
+    "details": {
+      "count": 3
+    }
+  },
+  {
+    "stage": "LEDGERS_WRITTEN",
+    "timestamp": "2026-05-13T09:55:34.992287+00:00",
+    "details": {
+      "count": 3
+    }
+  },
+  {
+    "stage": "METRICS_COMPUTED",
+    "timestamp": "2026-05-13T09:55:35.004273+00:00",
+    "details": {
+      "count": 3
+    }
+  },
+  {
+    "stage": "STRATEGIES_CRITIQUED",
+    "timestamp": "2026-05-13T09:55:35.018439+00:00",
+    "details": {
+      "count": 3
+    }
+  },
+  {
+    "stage": "OPTIONAL_ROBUSTNESS_TESTS_COMPLETE",
+    "timestamp": "2026-05-13T09:55:35.081975+00:00",
+    "details": {
+      "robustness_count": 3,
+      "walk_forward_count": 3,
+      "parameter_sensitivity_count": 2,
+      "adversarial_count": 3
+    }
+  },
+  {
+    "stage": "REPORT_GENERATED",
+    "timestamp": "2026-05-13T09:55:35.082977+00:00",
+    "details": {
+      "path": "report.md"
+    }
+  },
+  {
+    "stage": "VALIDATION_COMPLETE",
+    "timestamp": "2026-05-13T09:55:35.098596+00:00",
+    "details": {
+      "artifact_check_passed": true,
+      "missing_artifacts": [],
+      "stage_history_matches_required_order": true
+    }
+  },
+  {
+    "stage": "RESULTS_FINALISED",
+    "timestamp": "2026-05-13T09:55:35.099604+00:00",
+    "details": {
+      "summary_path": "results_summary.json"
+    }
+  }
+]

@@ -1,0 +1,28 @@
+Convert the informal trading strategy below into a strict JSON strategy specification.
+Return JSON only.
+Use the original strategy text exactly as provided in the section below.
+Preserve ambiguity rather than silently resolving it.
+Do not compute performance, discuss returns, or make profitability claims.
+The explicit_ambiguities field is mandatory and must contain at least 3 substantive ambiguities.
+
+Required JSON schema:
+{
+  "type": "object",
+  "required": [
+    "strategy_id",
+    "instrument",
+    "timeframe",
+    "data_source",
+    "entry_conditions",
+    "exit_conditions",
+    "position_sizing_rule",
+    "stop_loss_rule",
+    "take_profit_rule",
+    "session_filters",
+    "risk_controls",
+    "explicit_ambiguities"
+  ]
+}
+
+Original strategy text:
+I trade EURUSD on the London open. Wait for the first hour after 8am London. Mark the high and low of that hour. If price breaks the high by 5 pips, go long with stop at the low and target 1.5x risk. Opposite for short. Skip Wednesdays cause of news. Close everything before NY close.

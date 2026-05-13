@@ -1,0 +1,28 @@
+Convert the informal trading strategy below into a strict JSON strategy specification.
+Return JSON only.
+Use the original strategy text exactly as provided in the section below.
+Preserve ambiguity rather than silently resolving it.
+Do not compute performance, discuss returns, or make profitability claims.
+The explicit_ambiguities field is mandatory and must contain at least 3 substantive ambiguities.
+
+Required JSON schema:
+{
+  "type": "object",
+  "required": [
+    "strategy_id",
+    "instrument",
+    "timeframe",
+    "data_source",
+    "entry_conditions",
+    "exit_conditions",
+    "position_sizing_rule",
+    "stop_loss_rule",
+    "take_profit_rule",
+    "session_filters",
+    "risk_controls",
+    "explicit_ambiguities"
+  ]
+}
+
+Original strategy text:
+Watch QQQ on 15min. when RSI(14) drops under 25 buy half position, if it goes under 20 add the rest. exit at RSI 50 or end of day whichever first. dont trade in last 30 min. no shorts.

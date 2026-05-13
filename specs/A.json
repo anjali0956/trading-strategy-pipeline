@@ -1,0 +1,68 @@
+{
+  "strategy_id": "A",
+  "instrument": "EURUSD=X",
+  "timeframe": "15m bars used to approximate London-open logic",
+  "data_source": "synthetic_fallback_due_to_fetch_failure",
+  "entry_conditions": [
+    {
+      "condition_id": "range_break_long",
+      "expression": "After the 08:00-09:00 London range is fixed, go long when price trades 5 pips above the range high.",
+      "indicators_required": [
+        "session range high",
+        "pip offset"
+      ]
+    },
+    {
+      "condition_id": "range_break_short",
+      "expression": "After the 08:00-09:00 London range is fixed, go short when price trades 5 pips below the range low.",
+      "indicators_required": [
+        "session range low",
+        "pip offset"
+      ]
+    }
+  ],
+  "exit_conditions": [
+    {
+      "condition_id": "stop_loss",
+      "expression": "Exit long at the range low or short at the range high."
+    },
+    {
+      "condition_id": "take_profit",
+      "expression": "Exit at 1.5 times initial risk from entry."
+    },
+    {
+      "condition_id": "session_cutoff",
+      "expression": "Close any open position before the assumed New York close cutoff."
+    }
+  ],
+  "position_sizing_rule": "Risk a fixed 1 unit of notional per trade for deterministic backtests.",
+  "stop_loss_rule": "For long trades stop at first-hour low; for short trades stop at first-hour high.",
+  "take_profit_rule": "Target equals 1.5 times the initial stop distance.",
+  "session_filters": [
+    "Use London local time",
+    "Skip all Wednesdays",
+    "Allow at most one breakout direction per day"
+  ],
+  "risk_controls": [
+    "One concurrent position maximum",
+    "Force flat before New York close",
+    "Do not enter before the first hour range is complete"
+  ],
+  "explicit_ambiguities": [
+    {
+      "ambiguity": "The phrase 'first hour after 8am London' does not state whether the range is 08:00-08:59 or begins after 08:00 and ends at 09:00.",
+      "assumption_used_for_backtest": "Use the 08:00-09:00 London time window and trade breakouts only after 09:00.",
+      "impact_if_different": "A different range window changes both breakout levels and trade frequency, which can materially change PnL."
+    },
+    {
+      "ambiguity": "The text says to close everything before New York close but does not define the exact clock time or whether broker session close is intended.",
+      "assumption_used_for_backtest": "Force flat at 21:00 Europe/London as a deterministic proxy for before New York cash close.",
+      "impact_if_different": "Earlier or later forced exits change holding time and whether targets or stops are reached intraday."
+    },
+    {
+      "ambiguity": "The strategy does not say how to resolve cases where both breakout levels are touched on the same bar or day.",
+      "assumption_used_for_backtest": "Take only the first threshold touched after the range completes and ignore the opposite side for that day.",
+      "impact_if_different": "Allowing both sides or choosing a different intrabar priority can reverse the daily outcome."
+    }
+  ]
+}

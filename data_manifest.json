@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-05-13T09:55:33.977752+00:00",
+  "datasets": [
+    {
+      "strategy_id": "A",
+      "instrument": "EURUSD=X",
+      "timeframe": "15m",
+      "source": "synthetic_fallback_due_to_fetch_failure",
+      "rows": 1440,
+      "fallback_used": true,
+      "fetch_error": "HTTPError: HTTP Error 422: Unprocessable Entity",
+      "simulation": {
+        "process": "geometric_brownian_motion",
+        "drift": 0.0,
+        "sigma": 0.12,
+        "seed": 101,
+        "timeframe": "15 minute",
+        "initial_price": 1.08
+      },
+      "path": "data\\A.csv"
+    },
+    {
+      "strategy_id": "B",
+      "instrument": "QQQ",
+      "timeframe": "15m",
+      "source": "synthetic_fallback_due_to_fetch_failure",
+      "rows": 1440,
+      "fallback_used": true,
+      "fetch_error": "HTTPError: HTTP Error 422: Unprocessable Entity",
+      "simulation": {
+        "process": "geometric_brownian_motion",
+        "drift": 0.0,
+        "sigma": 0.22,
+        "seed": 202,
+        "timeframe": "15 minute",
+        "initial_price": 400.0
+      },
+      "path": "data\\B.csv"
+    },
+    {
+      "strategy_id": "C",
+      "instrument": "VOLATILITY_75_SYNTHETIC",
+      "timeframe": "1m",
+      "source": "synthetic_simulation",
+      "rows": 1500,
+      "fallback_used": false,
+      "simulation": {
+        "process": "geometric_brownian_motion",
+        "drift": 0,
+        "sigma": "0.75 / sqrt(year)",
+        "seed": 123,
+        "timeframe": "1 minute",
+        "initial_price": 100
+      },
+      "path": "data\\C.csv"
+    }
+  ]
+}

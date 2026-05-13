@@ -1,0 +1,57 @@
+Interpret the deterministic parameter sensitivity results below.
+Do not recompute performance metrics.
+Comment on whether the strategy looks robust or fragile to the parameter changes, whether there is evidence of sharp tuning risk, and whether the results suggest a flat or unstable response surface.
+Keep the interpretation concise and analytical.
+
+Strategy: A - London Breakout EUR/USD
+Parameter swept: breakout_threshold_pips
+Base value: 5.0
+Assumption note: Breakout threshold is swept by +/-50% around 5 pips while all other rules remain fixed.
+
+Sweep results summary:
+[
+  {
+    "parameter_value": 2.5,
+    "number_of_trades": 13,
+    "total_return": -1e-06,
+    "profit_factor": 0.763633,
+    "max_drawdown": 0.012977
+  },
+  {
+    "parameter_value": 3.75,
+    "number_of_trades": 13,
+    "total_return": 0.0,
+    "profit_factor": 1.068487,
+    "max_drawdown": 0.010873
+  },
+  {
+    "parameter_value": 5.0,
+    "number_of_trades": 13,
+    "total_return": 0.0,
+    "profit_factor": 1.062787,
+    "max_drawdown": 0.011498
+  },
+  {
+    "parameter_value": 6.25,
+    "number_of_trades": 13,
+    "total_return": 1e-06,
+    "profit_factor": 1.57864,
+    "max_drawdown": 0.008194
+  },
+  {
+    "parameter_value": 7.5,
+    "number_of_trades": 13,
+    "total_return": 1e-06,
+    "profit_factor": 1.569101,
+    "max_drawdown": 0.008819
+  }
+]
+
+Heatmap-style table:
+| breakout_threshold_pips | trades | total_return | max_drawdown | profit_factor |
+|---|---:|---:|---:|---:|
+| 2.5 | 13 | -1e-06 | 0.012977 | 0.763633 |
+| 3.75 | 13 | 0.0 | 0.010873 | 1.068487 |
+| 5.0 | 13 | 0.0 | 0.011498 | 1.062787 |
+| 6.25 | 13 | 1e-06 | 0.008194 | 1.57864 |
+| 7.5 | 13 | 1e-06 | 0.008819 | 1.569101 |

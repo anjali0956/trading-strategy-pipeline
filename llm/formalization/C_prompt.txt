@@ -1,0 +1,28 @@
+Convert the informal trading strategy below into a strict JSON strategy specification.
+Return JSON only.
+Use the original strategy text exactly as provided in the section below.
+Preserve ambiguity rather than silently resolving it.
+Do not compute performance, discuss returns, or make profitability claims.
+The explicit_ambiguities field is mandatory and must contain at least 3 substantive ambiguities.
+
+Required JSON schema:
+{
+  "type": "object",
+  "required": [
+    "strategy_id",
+    "instrument",
+    "timeframe",
+    "data_source",
+    "entry_conditions",
+    "exit_conditions",
+    "position_sizing_rule",
+    "stop_loss_rule",
+    "take_profit_rule",
+    "session_filters",
+    "risk_controls",
+    "explicit_ambiguities"
+  ]
+}
+
+Original strategy text:
+On Volatility 75 Index 1min — fixed $1 stake, predict UP. If lose, double stake on next tick. Reset to $1 after a win. Stop trading session if drawdown > $200 OR after 50 trades, whichever first.
